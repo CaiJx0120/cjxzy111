@@ -5,8 +5,8 @@
 
 ## 阶段 0 · 环境与仓库（第 1 小题）
 
-- [ ] 0.1 确认并记录 Python 版本（`python -V` / `sys.version`），安装 `pandas`(或 `polars`)、`openpyxl`、`matplotlib`，记录各库版本
-- [ ] 0.2 在 VS Code / CodeBuddy 安装 Jupyter 插件，确认能打开 Notebook 并从本目录启动
+- [x] 0.1 确认并记录 Python 版本（`python -V` / `sys.version`），安装 `pandas`(或 `polars`)、`openpyxl`、`matplotlib`，记录各库版本（Python 3.14.7；pandas 3.1.2、openpyxl 3.1.5、matplotlib 3.11.2；2026-12-23 本机环境复核）
+- [x] 0.2 在 VS Code / CodeBuddy 安装 Jupyter 插件，确认能打开 Notebook 并从本目录启动（按用户交接确认已完成）
 - [x] 0.3 搭建目录结构：`data/`（只读原表）、`notes/`、`outputs/`、`logs/`、`scripts/`（如需要）
 - [x] 0.4 按 `templates/CODEBUDDY-template.md` 写 `CODEBUDDY.md`，保留三部分 + 十三项标题及顺序，填入本题目录路径与业务规则
 - [x] 0.5 写 `notes/plan.md`（本文件）与 `notes/lessons.md` 占位
@@ -17,22 +17,22 @@
 ## 阶段 1 · 逐表清洗（第 2 小题）
 
 - [x] 1.1 按 `templates/task-brief-template.md` 写 `notes/task-brief.md`（保留目标/上下文/约束/验证/输出五栏）——12-15 已写好成品
-- [ ] 1.2 通用四步流程确认（对七表一致执行）：
+- [x] 1.2 通用四步流程确认（对七表一致执行；代码与实际输出见 Notebook 第 2 小题、`scripts/clean_stage1.py`、`logs/2026-12-23-stage1-cleaning.txt`）：
   1. 读入诊断：文本读入，记录来源文件名 + 原始行号（CSV 第 2 行起、Excel 第 4 行起），输出前 10 行/行列/类型/空值
   2. 整理文本：去首尾空白、NFKC 归一、去 `来源_` 前缀与 BOM/零宽字符、剔重复表头/汇总行/全空行/无名序号列/`export_batch_note`；`NA`、`N/A`、`null`、`--`、全空白 → 缺失
   3. 转换类型：ID 类保持文本保留位数；年份→整数；日期按规则；金额/员工/指标按各表规则
   4. 检查重复与键：完全重复计数；业务标识缺失/重复/修订引用诊断
-- [ ] 1.3 日期统一规则落地：`YYYY-MM-DD`/`YYYY/MM/DD` 解析；Excel 序号以 `1899-12-30` 为原点；`03/04/2023` 记缺失；`valid_to` 空 vs 无法解析分开标记
-- [ ] 1.4 清洗 `enterprise_registry.csv`（登记表）：成立/退出/公布/参照日期转日期；公布日早于成立日→公布日记缺失；保留 record_id/supersedes/source_code/来源位置
-- [ ] 1.5 清洗 `enterprise_profile_history.xlsx`（属性历史）：转日期 + `valid_from`/`valid_to`；行业/区县/类型缺失保留空；`valid_to` 空 vs 无法解析分开标记
-- [ ] 1.6 清洗 `financial_batch_1.csv`（财报批1）：点/逗号小数、`(x)` 负数；按 `amount_unit` 统一换算万元；营收/资产/负债非负、员工非负整数；会计恒等式超限 0.03 万元剔除并记录 `report_id`+`published_date`；统计亏损/负权益数
-- [ ] 1.7 清洗 `financial_batch_2.xlsx`（财报批2）：同上，单独输出；两批各挑一条营收最高的记录展示原值/单位/位置/换算
-- [ ] 1.8 清洗 `entity_crosswalk.csv`（代码对照，UTF-8 逗号）：`source_code`/`firm_id` 保文本；日期转换；`valid_to` 空 vs 无法解析分开标记
-- [ ] 1.9 清洗 `key_enterprise_history.xlsx`（重点名录）：`list_year`→整数；检查 `is_key`/`rating` 类别与缺失；保留 record_id/supersedes/source_code
-- [ ] 1.10 清洗 `financial_indicators.csv`（指标表）：`report_id`/`roe_prior_report_id` 保文本；四项指标按 `ratio_unit` 转小数（百分号只算一次）；`total_asset_turnover` 核实全空后不纳入
-- [ ] 1.11 【检查点】每张表都输出 5 项：原始前 10 行/行列/空值、逐列清洗前后类型与空值数对照、重复与键诊断、异常原因计数（可附代表记录≤10 行）、清洗后前 10 行与业务行数；计数为 0 如实写 0
-- [ ] 1.12 作答区文字：说明处理了哪些问题、依据、哪些缺失/未知仍影响后续；各举一例"可修正"与"只能记缺失"
-- [ ] 1.13 git 提交（清洗代码 + 输出 + task-brief）
+- [x] 1.3 日期统一规则落地：`YYYY-MM-DD`/`YYYY/MM/DD` 解析；Excel 序号以 `1899-12-30` 为原点；`03/04/2023` 记缺失；`valid_to` 空 vs 无法解析分开标记
+- [x] 1.4 清洗 `enterprise_registry.csv`（登记表）：成立/退出/公布/参照日期转日期；公布日早于成立日→公布日记缺失；保留 record_id/supersedes/source_code/来源位置（清洗后 1,085 行；公布早于成立 3 条记缺失）
+- [x] 1.5 清洗 `enterprise_profile_history.xlsx`（属性历史）：转日期 + `valid_from`/`valid_to`；行业/区县/类型缺失保留空；`valid_to` 空 vs 无法解析分开标记（剔 1 条全空行、1 条重复表头、3 条完整重复；清洗后 1,038 行）
+- [x] 1.6 清洗 `financial_batch_1.csv`（财报批1）：点/逗号小数、`(x)` 负数；按 `amount_unit` 统一换算万元；营收/资产/负债非负、员工非负整数；会计恒等式超限 0.03 万元剔除并记录 `report_id`+`published_date`；统计亏损/负权益数（剔 3 条完整重复、6 条恒等式超限；清洗后 3,316 行）
+- [x] 1.7 清洗 `financial_batch_2.xlsx`（财报批2）：同上，单独输出；两批各挑一条营收最高的记录展示原值/单位/位置/换算（剔 2 条非业务行、3 条完整重复、6 条恒等式超限；清洗后 3,658 行；最高营收案例见 Notebook 和日志）
+- [x] 1.8 清洗 `entity_crosswalk.csv`（代码对照，UTF-8 逗号）：`source_code`/`firm_id` 保文本；日期转换；`valid_to` 空 vs 无法解析分开标记（清洗后 1,037 行；代码和统一编号缺失、复合键重复均为 0）
+- [x] 1.9 清洗 `key_enterprise_history.xlsx`（重点名录）：`list_year`→整数；检查 `is_key`/`rating` 类别与缺失；保留 record_id/supersedes/source_code（剔 1 条全空行、1 条重复表头；清洗后 4,667 行）
+- [x] 1.10 清洗 `financial_indicators.csv`（指标表）：`report_id`/`roe_prior_report_id` 保文本；四项指标按 `ratio_unit` 转小数（百分号只算一次）；`total_asset_turnover` 核实全空后不纳入（清洗后 5,216 行；单位 `decimal`；发现 4 条上年引用无目标、3 条自引用，留待阶段 2 核查）
+- [x] 1.11 【检查点】每张表都输出 5 项：原始前 10 行/行列/空值、逐列清洗前后类型与空值数对照、重复与键诊断、异常原因计数（可附代表记录≤10 行）、清洗后前 10 行与业务行数；计数为 0 如实写 0（输出见 Notebook 与 `logs/2026-12-23-stage1-cleaning.txt`）
+- [x] 1.12 作答区文字：说明处理了哪些问题、依据、哪些缺失/未知仍影响后续；各举一例"可修正"与"只能记缺失"
+- [x] 1.13 git 提交（本次提交包含清洗代码、Notebook、日志与计划/进度/经验记录；不含 data/，不在 outputs/ 保存清洗中间表）
 
 ## 阶段 2 · 拼接面板（第 3 小题）—— 写成函数 `build_panel(cutoff)`
 

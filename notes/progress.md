@@ -10,17 +10,16 @@
 4. 新建 `.gitignore`（排除 `data/` 及各类缓存）。
 5. 起草 `CODEBUDDY.md`（保留模板三部分 + 十三项）与 `notes/task-brief.md`（五栏，第 2 小题）。
 6. `git init` + 首次提交 `ecbdc8e`（12 个文件，已核对不含 `data/` 七张原表）并推送到 https://github.com/CaiJx0120/cjxzy111 ，分支 main，此后本地与远程同步。
-7. 检查点 0.8 完成：Codex 阅读 `CODEBUDDY.md` 与 `notes/plan.md` 后复述，本人核对并纠正一处 `outputs/` 措辞；两轮对话与核对结论记录于 `logs/2026-12-23-0.8-AI复述.md`，`plan.md` 的 0.8、1.1 已勾选。
+7. 检查点 0.8 完成：Codex 阅读 `CODEBUDDY.md` 与 `notes/plan.md` 后复述，本人核对并纠正一处 `outputs/` 措辞；两轮对话与核对结论记录于 `logs/2026-12-23-0.8-AI复述.md`。
+8. 阶段 1（第 2 小题七表清洗）已完成：按四步流程逐表处理，清洗代码在 `scripts/clean_stage1.py`，Notebook 第 2 小题保留实际输出，逐表诊断与异常记录在 `logs/2026-12-23-stage1-cleaning.txt`。异常计数为：企业登记公布日早于成立日 3；属性历史全空行 1、重复表头 1、完整重复 3；财报批 1/批 2 各剔除完整重复 3 条、恒等式超限 6 条；批 2 另有全空行 1、重复表头 1；代码对照表关键字段缺失和复合键重复均 0；重点名录全空行 1、重复表头 1；指标表 `total_asset_turnover` 全空，ROE 上年报告引用无目标 4、自引用 3。清洗后行数依次为 1,085、1,038、3,316、3,658、1,037、4,667、5,216。两批最高营收记录均换算为 595,413.0 万元，原始值、单位及行号见日志。
+9. 本阶段验证：Notebook 阶段 1 单元格按序运行并保存输出，Notebook 无错误输出；`git diff --check` 通过；`outputs/` 仅有 `.gitkeep`，原始 `data/` 未修改且未暂存。
+10. 环境复核：Python 3.14.7、pandas 3.1.2、openpyxl 3.1.5、matplotlib 3.11.2。
 
-## 待用户确认 / 提供的输入
+## 下一步
 
-- 审阅 `CODEBUDDY.md` 开头的「关键业务规则」与 `task-brief.md` 的「约束」栏是否准确。
-
-## 下一步（阶段 1 · 第 2 小题逐表清洗）
-
-1. 按 `notes/plan.md` 1.2—1.13 和 `notes/task-brief.md` 执行七表清洗（四步：读入诊断 → 整理文本 → 转换类型 → 检查重复与键），每张表屏幕输出 5 项；清洗结果留内存衔接第 3 小题。
-2. 补齐 Notebook 第 2 小题作答区文字（处理依据、仍影响后续的数据缺失，各举一例「可修正」与「只能记缺失」）。
-3. 更新 `plan.md` 勾选、`progress.md`、`lessons.md`，再 `git add .` → `git commit -m "完成第2小题七表清洗"` → `git push`。
+1. 核对本阶段变更和 Git 暂存内容，确认没有 `data/` 原表或 `outputs/` 中间文件。
+2. 本地提交阶段 1 变更，提交说明为 `完成第2小题七表清洗`，随后推送到 `main`。
+3. 进入阶段 2，按 `notes/plan.md` 实现 `build_panel(cutoff)`，先用本阶段留在内存的清洗流程重新构建清洗表。
 
 ## 关键约定备忘
 

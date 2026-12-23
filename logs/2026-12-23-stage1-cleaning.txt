@@ -1,0 +1,455 @@
+
+========================================================================================
+registry: enterprise_registry.csv
+[1/5] 原始前10行与行列/类型/空值
+shape (1085, 13) 
+raw dtypes {'supersedes_record_id': 'str', 'version': 'str', 'published_date': 'str', 'source_id': 'str', 'exit_date': 'str', 'established_date': 'str', 'firm_name': 'str', 'code_reference_date': 'str', 'source_code': 'str', 'registry_record_id': 'str', 'export_batch_note': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'supersedes_record_id': 1000, 'version': 0, 'published_date': 0, 'source_id': 0, 'exit_date': 1035, 'established_date': 0, 'firm_name': 0, 'code_reference_date': 0, 'source_code': 0, 'registry_record_id': 0, 'export_batch_note': 0, 'source_file': 0, 'source_row': 0}
+supersedes_record_id version published_date source_id  exit_date established_date firm_name code_reference_date        source_code registry_record_id export_batch_note             source_file  source_row
+       REG-E001000-1       2     2024-07-20     A_REG 2024-06-30       2023-03-15  模拟企业1000          2024-06-30 910000000000000999      REG-E001000-2            来源导出附列 enterprise_registry.csv           2
+                           1     2023-03-16     A_REG                  2023-03-15  模拟企业1000          2023-03-15 910000000000000999      REG-E001000-1            来源导出附列 enterprise_registry.csv           3
+                           1     2022-03-16     A_REG                  2022-03-15  模拟企业0999          2022-03-15 910000000000000998      REG-E000999-1            来源导出附列 enterprise_registry.csv           4
+                           1     2021-03-16     A_REG                  2021-03-15  模拟企业0998          2021-03-15 910000000000000997      REG-E000998-1            来源导出附列 enterprise_registry.csv           5
+       REG-E000997-1       2     2021-07-20     A_REG 2021-06-30       2020-03-15  模拟企业0997          2021-06-30 910000000000000996      REG-E000997-2            来源导出附列 enterprise_registry.csv           6
+                           1     2020-03-16     A_REG                  2020-03-15  模拟企业0997          2020-03-15 910000000000000996      REG-E000997-1            来源导出附列 enterprise_registry.csv           7
+                           1     2019-03-16     A_REG                  2019-03-15  模拟企业0996          2019-03-15 910000000000000995      REG-E000996-1            来源导出附列 enterprise_registry.csv           8
+                           1     2018-03-16     A_REG                  2018-03-15  模拟企业0995          2018-03-15 910000000000000994      REG-E000995-1            来源导出附列 enterprise_registry.csv           9
+       REG-E000994-1       2     2024-07-20     A_REG 2024-06-30       2024-03-15  模拟企业0994          2024-06-30 910000000000000993      REG-E000994-2            来源导出附列 enterprise_registry.csv          10
+                           1     2024-03-16     A_REG                  2024-03-15  模拟企业0994          2024-03-15 910000000000000993      REG-E000994-1            来源导出附列 enterprise_registry.csv          11
+
+[2/5] 清洗前后逐列类型与空值数
+                     before_type      after_type  before_null  after_null
+code_reference_date          str  datetime64[us]            0         0.0
+established_date             str  datetime64[us]            0         0.0
+exit_date                    str  datetime64[us]         1035      1035.0
+export_batch_note            str             NaN            0         NaN
+firm_name                    str             str            0         0.0
+published_date               str  datetime64[us]            0         3.0
+registry_record_id           str          string            0         0.0
+source_code                  str          string            0         0.0
+source_file                  str             str            0         0.0
+source_id                    str          string            0         0.0
+source_row                 int64           int64            0         0.0
+supersedes_record_id         str          string         1000      1000.0
+version                      str           Int64            0         0.0
+{'原始完全重复数': 0, '规范化后完全重复数': 0, '清洗后完全重复数': 0, '完全重复删除数': 0, '业务键': 'registry_record_id', '键缺失': 0, '键重复': 0, '引用诊断': {'supersedes_record_id_缺失目标': 0, 'supersedes_record_id_自引用': 0}, '类别诊断': {}}
+
+[4/5] 异常原因计数 {'全空行': 0, '重复表头': 0, '汇总行': 0, '日期无法解析:published_date': 0, '日期无法解析:exit_date': 0, '日期无法解析:established_date': 0, '日期无法解析:code_reference_date': 0, '整数无法解析:version': 0, '公布日早于成立日并置缺失': 3, 'valid_to原始空值': 0, 'valid_to非空但无法解析': 0}
+
+[5/5] 清洗后前10行与业务行数 1085
+supersedes_record_id  version published_date source_id  exit_date established_date firm_name code_reference_date        source_code registry_record_id             source_file  source_row
+       REG-E001000-1        2     2024-07-20     A_REG 2024-06-30       2023-03-15  模拟企业1000          2024-06-30 910000000000000999      REG-E001000-2 enterprise_registry.csv           2
+                <NA>        1     2023-03-16     A_REG        NaT       2023-03-15  模拟企业1000          2023-03-15 910000000000000999      REG-E001000-1 enterprise_registry.csv           3
+                <NA>        1     2022-03-16     A_REG        NaT       2022-03-15  模拟企业0999          2022-03-15 910000000000000998      REG-E000999-1 enterprise_registry.csv           4
+                <NA>        1     2021-03-16     A_REG        NaT       2021-03-15  模拟企业0998          2021-03-15 910000000000000997      REG-E000998-1 enterprise_registry.csv           5
+       REG-E000997-1        2     2021-07-20     A_REG 2021-06-30       2020-03-15  模拟企业0997          2021-06-30 910000000000000996      REG-E000997-2 enterprise_registry.csv           6
+                <NA>        1     2020-03-16     A_REG        NaT       2020-03-15  模拟企业0997          2020-03-15 910000000000000996      REG-E000997-1 enterprise_registry.csv           7
+                <NA>        1     2019-03-16     A_REG        NaT       2019-03-15  模拟企业0996          2019-03-15 910000000000000995      REG-E000996-1 enterprise_registry.csv           8
+                <NA>        1     2018-03-16     A_REG        NaT       2018-03-15  模拟企业0995          2018-03-15 910000000000000994      REG-E000995-1 enterprise_registry.csv           9
+       REG-E000994-1        2     2024-07-20     A_REG 2024-06-30       2024-03-15  模拟企业0994          2024-06-30 910000000000000993      REG-E000994-2 enterprise_registry.csv          10
+                <NA>        1     2024-03-16     A_REG        NaT       2024-03-15  模拟企业0994          2024-03-15 910000000000000993      REG-E000994-1 enterprise_registry.csv          11
+
+========================================================================================
+profile: enterprise_profile_history.xlsx
+[1/5] 原始前10行与行列/类型/空值
+shape (1043, 17) 
+raw dtypes {'Unnamed: 0': 'str', 'supersedes_record_id': 'str', 'version': 'str', 'published_date': 'str', 'source_id': 'str', 'valid_to': 'str', 'valid_from': 'str', 'enterprise_type': 'str', 'district': 'str', 'industry': 'str', 'firm_name': 'str', 'code_reference_date': 'str', 'source_code': 'str', 'profile_record_id': 'str', 'export_batch_note': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'Unnamed: 0': 1, 'supersedes_record_id': 1042, 'version': 1, 'published_date': 1, 'source_id': 1, 'valid_to': 954, 'valid_from': 1, 'enterprise_type': 1, 'district': 1, 'industry': 26, 'firm_name': 1, 'code_reference_date': 1, 'source_code': 1, 'profile_record_id': 1, 'export_batch_note': 1, 'source_file': 0, 'source_row': 0}
+Unnamed: 0 supersedes_record_id version published_date source_id   valid_to valid_from enterprise_type district industry firm_name code_reference_date        source_code profile_record_id export_batch_note                     source_file  source_row
+         1                            1     2015-03-16 A_PROFILE 2024-12-31 2020-01-01              外资       南区      制造业  模拟企业0249          2015-03-15 910000000000000248 PRO-E000249-1-SUP            来源导出附列 enterprise_profile_history.xlsx           4
+         2                            1     2021-03-16 A_PROFILE 2024-12-31 2020-01-01              外资       南区      制造业  模拟企业0753          2021-03-15 910000000000000752 PRO-E000753-1-SUP            来源导出附列 enterprise_profile_history.xlsx           5
+         3                            1     2015-03-16 A_PROFILE 2024-12-31 2020-01-01              外资       南区      信息业  模拟企业0435          2015-03-15 910000000000000434 PRO-E000435-1-SUP            来源导出附列 enterprise_profile_history.xlsx           6
+         4                            1     2015-03-16 A_PROFILE            2015-03-15              外资       南区      制造业  模拟企业0225          2015-03-15 910000000000000224     PRO-E000225-1            来源导出附列 enterprise_profile_history.xlsx           7
+         5                            1     2015-03-16 A_PROFILE            2015-03-15              外资       南区      信息业  模拟企业0291          2015-03-15 910000000000000290     PRO-E000291-1            来源导出附列 enterprise_profile_history.xlsx           8
+         6                            1     2015-03-16 A_PROFILE            2015-03-15              民营       东区      服务业  模拟企业0274          2015-03-15 910000000000000273     PRO-E000274-1            来源导出附列 enterprise_profile_history.xlsx           9
+         7                            1     2023-03-16 A_PROFILE 2024-06-30 2023-03-15              民营       东区      商贸业  模拟企业1000          2023-03-15 910000000000000999     PRO-E001000-1            来源导出附列 enterprise_profile_history.xlsx          10
+         8                            1     2022-03-16 A_PROFILE            2022-03-15              外资       南区      信息业  模拟企业0999          2022-03-15 910000000000000998     PRO-E000999-1            来源导出附列 enterprise_profile_history.xlsx          11
+         9                            1     2021-03-16 A_PROFILE            2021-03-15              国有       西区      服务业  模拟企业0998          2021-03-15 910000000000000997     PRO-E000998-1            来源导出附列 enterprise_profile_history.xlsx          12
+        10                            1     2020-03-16 A_PROFILE 2021-06-30 2020-03-15              民营       东区      制造业  模拟企业0997          2020-03-15 910000000000000996     PRO-E000997-1            来源导出附列 enterprise_profile_history.xlsx          13
+
+[2/5] 清洗前后逐列类型与空值数
+                      before_type      after_type  before_null  after_null
+Unnamed: 0                    str             NaN          1.0         NaN
+code_reference_date           str  datetime64[us]          1.0         0.0
+district                      str             str          1.0         0.0
+enterprise_type               str             str          1.0         0.0
+export_batch_note             str             NaN          1.0         NaN
+firm_name                     str             str          1.0         0.0
+industry                      str             str         26.0        25.0
+profile_record_id             str          string          1.0         0.0
+published_date                str  datetime64[us]          1.0         0.0
+source_code                   str          string          1.0         0.0
+source_file                   str             str          0.0         0.0
+source_id                     str          string          1.0         0.0
+source_row                  int64           int64          0.0         0.0
+supersedes_record_id          str          string       1042.0      1038.0
+valid_from                    str  datetime64[us]          1.0         0.0
+valid_to                      str  datetime64[us]        954.0       950.0
+valid_to_parse_failed         NaN            bool          NaN         0.0
+valid_to_was_blank            NaN            bool          NaN         0.0
+version                       str           Int64          1.0         0.0
+{'原始完全重复数': 0, '规范化后完全重复数': 3, '清洗后完全重复数': 0, '完全重复删除数': 3, '业务键': 'profile_record_id', '键缺失': 0, '键重复': 0, '引用诊断': {'supersedes_record_id_缺失目标': 0, 'supersedes_record_id_自引用': 0}, '类别诊断': {}}
+
+[4/5] 异常原因计数 {'全空行': 1, '重复表头': 1, '汇总行': 0, '日期无法解析:published_date': 0, '日期无法解析:valid_to': 0, '日期无法解析:valid_from': 0, '日期无法解析:code_reference_date': 0, '整数无法解析:version': 0, 'valid_to原始空值': 950, 'valid_to非空但无法解析': 0}
+
+[5/5] 清洗后前10行与业务行数 1038
+supersedes_record_id  version published_date source_id   valid_to valid_from enterprise_type district industry firm_name code_reference_date        source_code profile_record_id                     source_file  source_row  valid_to_was_blank  valid_to_parse_failed
+                <NA>        1     2015-03-16 A_PROFILE 2024-12-31 2020-01-01              外资       南区      制造业  模拟企业0249          2015-03-15 910000000000000248 PRO-E000249-1-SUP enterprise_profile_history.xlsx           4               False                  False
+                <NA>        1     2021-03-16 A_PROFILE 2024-12-31 2020-01-01              外资       南区      制造业  模拟企业0753          2021-03-15 910000000000000752 PRO-E000753-1-SUP enterprise_profile_history.xlsx           5               False                  False
+                <NA>        1     2015-03-16 A_PROFILE 2024-12-31 2020-01-01              外资       南区      信息业  模拟企业0435          2015-03-15 910000000000000434 PRO-E000435-1-SUP enterprise_profile_history.xlsx           6               False                  False
+                <NA>        1     2015-03-16 A_PROFILE        NaT 2015-03-15              外资       南区      制造业  模拟企业0225          2015-03-15 910000000000000224     PRO-E000225-1 enterprise_profile_history.xlsx           7                True                  False
+                <NA>        1     2015-03-16 A_PROFILE        NaT 2015-03-15              外资       南区      信息业  模拟企业0291          2015-03-15 910000000000000290     PRO-E000291-1 enterprise_profile_history.xlsx           8                True                  False
+                <NA>        1     2015-03-16 A_PROFILE        NaT 2015-03-15              民营       东区      服务业  模拟企业0274          2015-03-15 910000000000000273     PRO-E000274-1 enterprise_profile_history.xlsx           9                True                  False
+                <NA>        1     2023-03-16 A_PROFILE 2024-06-30 2023-03-15              民营       东区      商贸业  模拟企业1000          2023-03-15 910000000000000999     PRO-E001000-1 enterprise_profile_history.xlsx          10               False                  False
+                <NA>        1     2022-03-16 A_PROFILE        NaT 2022-03-15              外资       南区      信息业  模拟企业0999          2022-03-15 910000000000000998     PRO-E000999-1 enterprise_profile_history.xlsx          11                True                  False
+                <NA>        1     2021-03-16 A_PROFILE        NaT 2021-03-15              国有       西区      服务业  模拟企业0998          2021-03-15 910000000000000997     PRO-E000998-1 enterprise_profile_history.xlsx          12                True                  False
+                <NA>        1     2020-03-16 A_PROFILE 2021-06-30 2020-03-15              民营       东区      制造业  模拟企业0997          2020-03-15 910000000000000996     PRO-E000997-1 enterprise_profile_history.xlsx          13               False                  False
+
+========================================================================================
+financial_1: financial_batch_1.csv
+[1/5] 原始前10行与行列/类型/空值
+shape (3325, 18) 
+raw dtypes {'employees': 'str', 'equity': 'str', 'liabilities': 'str', 'assets': 'str', 'net_profit': 'str', 'revenue': 'str', 'amount_unit': 'str', 'supersedes_report_id': 'str', 'published_date': 'str', 'source_id': 'str', 'version': 'str', 'report_year': 'str', 'code_reference_date': 'str', 'source_code': 'str', 'report_id': 'str', 'export_batch_note': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'employees': 0, 'equity': 0, 'liabilities': 0, 'assets': 0, 'net_profit': 63, 'revenue': 97, 'amount_unit': 3, 'supersedes_report_id': 3270, 'published_date': 0, 'source_id': 0, 'version': 0, 'report_year': 0, 'code_reference_date': 0, 'source_code': 3, 'report_id': 0, 'export_batch_note': 0, 'source_file': 0, 'source_row': 0}
+employees            equity liabilities   assets net_profit            revenue amount_unit supersedes_report_id published_date source_id version report_year code_reference_date        source_code          report_id export_batch_note           source_file  source_row
+      296             84,84     3448,86   3533,7    -992,55 3652,6534500000002          万元                          2023-04-15     A_FIN       1        2022          2022-12-31 910000000000000716 REP-E000717-2022-1            来源导出附列 financial_batch_1.csv           2
+      290           1946,81      825,11  2771,92     132,01 1541,0434500000001          万元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000220 REP-E000221-2021-1            来源导出附列 financial_batch_1.csv           3
+      673            8224,8     6070,05 14294,85    2757,17         7995,76345          万元                          2023-04-15     A_FIN       1        2022          2022-12-31 910000000000000573 REP-E000574-2022-1            来源导出附列 financial_batch_1.csv           4
+      424            2075,2     3288,84  5364,04     297,83         4895,90345          万元                          2021-04-15     A_FIN       1        2020          2020-12-31 910000000000000078 REP-E000079-2020-1            来源导出附列 financial_batch_1.csv           5
+      494           -610,51     3346,15  2735,64     853,59         2306,83345          万元   REP-E000188-2022-1     2024-02-01     A_FIN       2        2022          2022-12-31 910000000000000187 REP-E000188-2022-2            来源导出附列 financial_batch_1.csv           6
+      681           1275,31     1277,73  2553,04     530,52         1582,39345          万元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000401 REP-E000402-2021-1            来源导出附列 financial_batch_1.csv           7
+      861             540,0     1428,71  1968,71     238,63            1464,92          万元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000577 REP-E000578-2021-1            来源导出附列 financial_batch_1.csv           8
+       51            216,02      719,84   935,86     101,44             649,24          万元                          2023-04-15     A_FIN       1        2022          2022-12-31 910000000000000472 REP-E000473-2022-1            来源导出附列 financial_batch_1.csv           9
+      723           -314,92     2927,96  2613,04     -608,9            3290,03          万元                          2021-04-15     A_FIN       1        2020          2020-12-31 910000000000000259 REP-E000260-2020-1            来源导出附列 financial_batch_1.csv          10
+      735 94,04719999999999      65,434 159,4812    11,8998  88,07705000000001         百万元                          2020-04-15     A_FIN       1        2019          2019-12-31 910000000000000640 REP-E000585-2019-1            来源导出附列 financial_batch_1.csv          11
+恒等式超限代表记录          report_id published_date   assets  liabilities  equity
+REP-E000890-2022-1     2023-04-15 12441.20      2623.72 -181.52
+REP-E000663-2022-1     2023-04-15   406.00     19304.70  416.51
+REP-E000367-2021-1     2022-04-15   868.00       990.07 3888.83
+REP-E000250-2020-1     2021-04-15   836.00      2918.77 6136.61
+REP-E000091-2022-1     2023-04-15 12029.84      1329.41  701.43
+REP-E000032-2022-1     2023-04-15 11015.84       186.65  830.19
+
+[2/5] 清洗前后逐列类型与空值数
+                     before_type      after_type  before_null  after_null
+amount_unit                  str             str            3         0.0
+assets                       str         float64            0         6.0
+code_reference_date          str  datetime64[us]            0         0.0
+employees                    str         float64            0         6.0
+equity                       str         float64            0         3.0
+export_batch_note            str             NaN            0         NaN
+liabilities                  str         float64            0         3.0
+net_profit                   str         float64           63        66.0
+published_date               str  datetime64[us]            0         6.0
+report_id                    str          string            0         0.0
+report_year                  str           Int64            0         0.0
+revenue                      str         float64           97       100.0
+source_code                  str          string            3         3.0
+source_file                  str             str            0         0.0
+source_id                    str          string            0         0.0
+source_row                 int64           int64            0         0.0
+supersedes_report_id         str          string         3270      3261.0
+version                      str           Int64            0         0.0
+{'原始完全重复数': 3, '规范化后完全重复数': 3, '清洗后完全重复数': 0, '完全重复删除数': 3, '业务键': 'report_id', '键缺失': 0, '键重复': 18, '引用诊断': {'supersedes_report_id_缺失目标': 0, 'supersedes_report_id_自引用': 0}, '类别诊断': {}}
+
+[4/5] 异常原因计数 {'全空行': 0, '重复表头': 0, '汇总行': 0, '日期无法解析:published_date': 6, '日期无法解析:code_reference_date': 0, '数值无法解析:revenue': 0, '数值无法解析:assets': 0, '数值无法解析:liabilities': 0, '数值无法解析:equity': 0, '数值无法解析:net_profit': 0, '数值无法解析:employees': 0, '金额单位缺失': 3, '金额单位未知': 0, '整数无法解析:report_year': 0, '整数无法解析:version': 0, '员工数负数或非整数': 9, '负值:revenue': 0, '负值:assets': 3, '负值:liabilities': 0, '会计恒等式超限剔除': 6, '亏损记录': 995, '负权益记录': 729, 'valid_to原始空值': 0, 'valid_to非空但无法解析': 0}
+代表记录 日期无法解析:published_date（最多10行）
+ source_row published_date
+        180     03/04/2023
+       1253     03/04/2023
+       1392     2023-02-30
+       1703     2023-02-30
+       1784     03/04/2023
+       2538     2023-02-30
+代表记录 员工数负数或非整数（最多10行）
+ source_row  employees
+        310      -5.00
+        530      -5.00
+        731   19721.21
+        825      -5.00
+       1884    4878.90
+       2340    9055.38
+       2414      17.50
+       2901      17.50
+       2989      17.50
+代表记录 负值:assets（最多10行）
+ source_row    assets
+        649  -2440.10
+        850   -990.20
+       2480 -12478.91
+代表记录 会计恒等式超限剔除（最多10行）
+ source_row          report_id published_date   assets  liabilities  equity
+        223 REP-E000890-2022-1     2023-04-15 12441.20      2623.72 -181.52
+        731 REP-E000663-2022-1     2023-04-15   406.00     19304.70  416.51
+       1884 REP-E000367-2021-1     2022-04-15   868.00       990.07 3888.83
+       2340 REP-E000250-2020-1     2021-04-15   836.00      2918.77 6136.61
+       2956 REP-E000091-2022-1     2023-04-15 12029.84      1329.41  701.43
+       3196 REP-E000032-2022-1     2023-04-15 11015.84       186.65  830.19
+
+[5/5] 清洗后前10行与业务行数 3316
+ employees  equity  liabilities   assets  net_profit    revenue amount_unit supersedes_report_id published_date source_id  version  report_year code_reference_date        source_code          report_id           source_file  source_row
+     296.0   84.84      3448.86  3533.70     -992.55 3652.65345          万元                 <NA>     2023-04-15     A_FIN        1         2022          2022-12-31 910000000000000716 REP-E000717-2022-1 financial_batch_1.csv           2
+     290.0 1946.81       825.11  2771.92      132.01 1541.04345          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000220 REP-E000221-2021-1 financial_batch_1.csv           3
+     673.0 8224.80      6070.05 14294.85     2757.17 7995.76345          万元                 <NA>     2023-04-15     A_FIN        1         2022          2022-12-31 910000000000000573 REP-E000574-2022-1 financial_batch_1.csv           4
+     424.0 2075.20      3288.84  5364.04      297.83 4895.90345          万元                 <NA>     2021-04-15     A_FIN        1         2020          2020-12-31 910000000000000078 REP-E000079-2020-1 financial_batch_1.csv           5
+     494.0 -610.51      3346.15  2735.64      853.59 2306.83345          万元   REP-E000188-2022-1     2024-02-01     A_FIN        2         2022          2022-12-31 910000000000000187 REP-E000188-2022-2 financial_batch_1.csv           6
+     681.0 1275.31      1277.73  2553.04      530.52 1582.39345          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000401 REP-E000402-2021-1 financial_batch_1.csv           7
+     861.0  540.00      1428.71  1968.71      238.63 1464.92000          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000577 REP-E000578-2021-1 financial_batch_1.csv           8
+      51.0  216.02       719.84   935.86      101.44  649.24000          万元                 <NA>     2023-04-15     A_FIN        1         2022          2022-12-31 910000000000000472 REP-E000473-2022-1 financial_batch_1.csv           9
+     723.0 -314.92      2927.96  2613.04     -608.90 3290.03000          万元                 <NA>     2021-04-15     A_FIN        1         2020          2020-12-31 910000000000000259 REP-E000260-2020-1 financial_batch_1.csv          10
+     735.0 9404.72      6543.40 15948.12     1189.98 8807.70500          万元                 <NA>     2020-04-15     A_FIN        1         2019          2019-12-31 910000000000000640 REP-E000585-2019-1 financial_batch_1.csv          11
+
+批1 营收最高案例：来源=financial_batch_1.csv 原始行=3318 report_id=REP-E000002-2022-1 原营收=595413,0 原单位=万元 换算后=595413.0 万元
+
+========================================================================================
+financial_2: financial_batch_2.xlsx
+[1/5] 原始前10行与行列/类型/空值
+shape (3669, 19) 
+raw dtypes {'Unnamed: 0': 'str', 'employees': 'str', 'equity': 'str', 'liabilities': 'str', 'assets': 'str', 'net_profit': 'str', 'revenue': 'str', 'amount_unit': 'str', 'supersedes_report_id': 'str', 'published_date': 'str', 'source_id': 'str', 'version': 'str', 'report_year': 'str', 'code_reference_date': 'str', 'source_code': 'str', 'report_id': 'str', 'export_batch_note': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'Unnamed: 0': 1, 'employees': 1, 'equity': 1, 'liabilities': 1, 'assets': 1, 'net_profit': 82, 'revenue': 121, 'amount_unit': 4, 'supersedes_report_id': 3562, 'published_date': 1, 'source_id': 1, 'version': 1, 'report_year': 1, 'code_reference_date': 1, 'source_code': 4, 'report_id': 1, 'export_batch_note': 1, 'source_file': 0, 'source_row': 0}
+Unnamed: 0 employees    equity       liabilities         assets net_profit         revenue amount_unit supersedes_report_id published_date source_id version report_year code_reference_date        source_code          report_id export_batch_note            source_file  source_row
+         1       432  57832900          23930500       81763400    5768000  53933700.12345           元                          2024-04-15     A_FIN       1        2023          2023-12-31 910000000000000312 REP-E000313-2023-1            来源导出附列 financial_batch_2.xlsx           4
+         2       823   8360700         114377700      122738400   -6564000  94041500.12345           元                          2024-04-15     A_FIN       1        2023          2023-12-31 920000000000000425 REP-E000426-2023-1            来源导出附列 financial_batch_2.xlsx           5
+         3       532 -21559600         166311000      144751400            138617800.12345           元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000165 REP-E000166-2021-1            来源导出附列 financial_batch_2.xlsx           6
+         4       619  51171300          27235900       78407200    2583200  66574400.12345           元                          2025-04-15     A_FIN       1        2024          2024-12-31 910000000000000640 REP-E000641-2024-1            来源导出附列 financial_batch_2.xlsx           7
+         5       652   1310600          21818200 23128800.12345    1564700                           元                          2023-04-15     A_FIN       1        2022          2022-12-31 910000000000000723 REP-E000724-2022-1            来源导出附列 financial_batch_2.xlsx           8
+         6       743   9090000          29271700       38361700    2400900  42800400.12345           元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000195 REP-E000196-2021-1            来源导出附列 financial_batch_2.xlsx           9
+         7       285  19128700         152294400      171423100   22553900       109889900           元                          2025-04-15     A_FIN       1        2024          2024-12-31 910000000000000004 REP-E000005-2024-1            来源导出附列 financial_batch_2.xlsx          10
+         8       246    -87700          54935200       54847500   10879000        51940400           元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000528 REP-E000529-2021-1            来源导出附列 financial_batch_2.xlsx          11
+         9       848  30922400          78607100      109529500    5282600        59096100           元                          2024-04-15     A_FIN       1        2023          2023-12-31 910000000000000959 REP-E000960-2023-1            来源导出附列 financial_batch_2.xlsx          12
+        10       442     0.156 9.977599999999999        10.1336     0.3842         7.43195         百万元                          2022-04-15     A_FIN       1        2021          2021-12-31 910000000000000512 REP-E000493-2021-1            来源导出附列 financial_batch_2.xlsx          13
+恒等式超限代表记录          report_id published_date    assets  liabilities   equity
+REP-E000557-2021-1     2022-04-15 8555.9399     10644.79 -2089.85
+REP-E000552-2022-1     2023-04-15    0.0404      3376.26 13209.97
+REP-E000263-2023-1     2024-04-15    0.0602      1115.90   316.13
+REP-E000248-2023-1     2024-04-15    0.0473     25895.74  5905.01
+REP-E000152-2023-1     2024-04-15 1437.6199       379.90  1056.72
+REP-E000031-2021-1     2022-04-15 2174.1099      1561.78   611.33
+
+[2/5] 清洗前后逐列类型与空值数
+                     before_type      after_type  before_null  after_null
+Unnamed: 0                   str             NaN            1         NaN
+amount_unit                  str             str            4         0.0
+assets                       str         float64            1         6.0
+code_reference_date          str  datetime64[us]            1         0.0
+employees                    str         float64            1         6.0
+equity                       str         float64            1         3.0
+export_batch_note            str             NaN            1         NaN
+liabilities                  str         float64            1         3.0
+net_profit                   str         float64           82        84.0
+published_date               str  datetime64[us]            1         6.0
+report_id                    str          string            1         0.0
+report_year                  str           Int64            1         0.0
+revenue                      str         float64          121       122.0
+source_code                  str          string            4         3.0
+source_file                  str             str            0         0.0
+source_id                    str          string            1         0.0
+source_row                 int64           int64            0         0.0
+supersedes_report_id         str          string         3562      3552.0
+version                      str           Int64            1         0.0
+{'原始完全重复数': 0, '规范化后完全重复数': 3, '清洗后完全重复数': 0, '完全重复删除数': 3, '业务键': 'report_id', '键缺失': 0, '键重复': 18, '引用诊断': {'supersedes_report_id_缺失目标': 0, 'supersedes_report_id_自引用': 0}, '类别诊断': {}}
+
+[4/5] 异常原因计数 {'全空行': 1, '重复表头': 1, '汇总行': 0, '日期无法解析:published_date': 6, '日期无法解析:code_reference_date': 0, '数值无法解析:revenue': 0, '数值无法解析:assets': 0, '数值无法解析:liabilities': 0, '数值无法解析:equity': 0, '数值无法解析:net_profit': 0, '数值无法解析:employees': 0, '金额单位缺失': 3, '金额单位未知': 0, '整数无法解析:report_year': 0, '整数无法解析:version': 0, '员工数负数或非整数': 6, '负值:revenue': 0, '负值:assets': 3, '负值:liabilities': 0, '会计恒等式超限剔除': 6, '亏损记录': 1066, '负权益记录': 836, 'valid_to原始空值': 0, 'valid_to非空但无法解析': 0}
+代表记录 日期无法解析:published_date（最多10行）
+ source_row published_date
+        519     03/04/2023
+       1466     2023-02-30
+       1528     2023-02-30
+       2151     03/04/2023
+       3036     03/04/2023
+       3077     2023-02-30
+代表记录 员工数负数或非整数（最多10行）
+ source_row  employees
+        293       -5.0
+        438       -5.0
+        914       17.5
+       1358       17.5
+       3415       17.5
+       3447       -5.0
+代表记录 负值:assets（最多10行）
+ source_row   assets
+       1674 -5435.54
+       1897 -6876.57
+       2238 -7947.35
+代表记录 会计恒等式超限剔除（最多10行）
+ source_row          report_id published_date    assets  liabilities   equity
+       1461 REP-E000557-2021-1     2022-04-15 8555.9399     10644.79 -2089.85
+       1479 REP-E000552-2022-1     2023-04-15    0.0404      3376.26 13209.97
+       2623 REP-E000263-2023-1     2024-04-15    0.0602      1115.90   316.13
+       2677 REP-E000248-2023-1     2024-04-15    0.0473     25895.74  5905.01
+       3052 REP-E000152-2023-1     2024-04-15 1437.6199       379.90  1056.72
+       3546 REP-E000031-2021-1     2022-04-15 2174.1099      1561.78   611.33
+
+[5/5] 清洗后前10行与业务行数 3658
+ employees   equity  liabilities       assets  net_profit      revenue amount_unit supersedes_report_id published_date source_id  version  report_year code_reference_date        source_code          report_id            source_file  source_row
+     432.0  5783.29      2393.05  8176.340000      576.80  5393.370012          万元                 <NA>     2024-04-15     A_FIN        1         2023          2023-12-31 910000000000000312 REP-E000313-2023-1 financial_batch_2.xlsx           4
+     823.0   836.07     11437.77 12273.840000     -656.40  9404.150012          万元                 <NA>     2024-04-15     A_FIN        1         2023          2023-12-31 920000000000000425 REP-E000426-2023-1 financial_batch_2.xlsx           5
+     532.0 -2155.96     16631.10 14475.140000         NaN 13861.780012          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000165 REP-E000166-2021-1 financial_batch_2.xlsx           6
+     619.0  5117.13      2723.59  7840.720000      258.32  6657.440012          万元                 <NA>     2025-04-15     A_FIN        1         2024          2024-12-31 910000000000000640 REP-E000641-2024-1 financial_batch_2.xlsx           7
+     652.0   131.06      2181.82  2312.880012      156.47          NaN          万元                 <NA>     2023-04-15     A_FIN        1         2022          2022-12-31 910000000000000723 REP-E000724-2022-1 financial_batch_2.xlsx           8
+     743.0   909.00      2927.17  3836.170000      240.09  4280.040012          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000195 REP-E000196-2021-1 financial_batch_2.xlsx           9
+     285.0  1912.87     15229.44 17142.310000     2255.39 10988.990000          万元                 <NA>     2025-04-15     A_FIN        1         2024          2024-12-31 910000000000000004 REP-E000005-2024-1 financial_batch_2.xlsx          10
+     246.0    -8.77      5493.52  5484.750000     1087.90  5194.040000          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000528 REP-E000529-2021-1 financial_batch_2.xlsx          11
+     848.0  3092.24      7860.71 10952.950000      528.26  5909.610000          万元                 <NA>     2024-04-15     A_FIN        1         2023          2023-12-31 910000000000000959 REP-E000960-2023-1 financial_batch_2.xlsx          12
+     442.0    15.60       997.76  1013.360000       38.42   743.195000          万元                 <NA>     2022-04-15     A_FIN        1         2021          2021-12-31 910000000000000512 REP-E000493-2021-1 financial_batch_2.xlsx          13
+
+批2 营收最高案例：来源=financial_batch_2.xlsx 原始行=3664 report_id=REP-E000002-2022-1 原营收=5954130000 原单位=元 换算后=595413.0 万元
+
+========================================================================================
+crosswalk: entity_crosswalk.csv
+[1/5] 原始前10行与行列/类型/空值
+shape (1037, 7) 
+raw dtypes {'source_code': 'str', 'firm_id': 'str', 'valid_from': 'str', 'valid_to': 'str', 'published_date': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'source_code': 0, 'firm_id': 0, 'valid_from': 0, 'valid_to': 1000, 'published_date': 0, 'source_file': 0, 'source_row': 0}
+       source_code firm_id valid_from   valid_to published_date          source_file  source_row
+910000000000000000 E000001 2015-03-15 2023-07-01     2015-03-15 entity_crosswalk.csv           2
+910000000000000001 E000002 2015-03-15                2015-03-15 entity_crosswalk.csv           3
+910000000000000002 E000003 2015-03-15                2015-03-15 entity_crosswalk.csv           4
+910000000000000003 E000004 2015-03-15                2015-03-15 entity_crosswalk.csv           5
+910000000000000004 E000005 2015-03-15                2015-03-15 entity_crosswalk.csv           6
+910000000000000005 E000006 2015-03-15                2015-03-15 entity_crosswalk.csv           7
+910000000000000006 E000007 2015-03-15                2015-03-15 entity_crosswalk.csv           8
+910000000000000007 E000008 2015-03-15                2015-03-15 entity_crosswalk.csv           9
+910000000000000008 E000009 2015-03-15                2015-03-15 entity_crosswalk.csv          10
+910000000000000009 E000010 2015-03-15                2015-03-15 entity_crosswalk.csv          11
+
+[2/5] 清洗前后逐列类型与空值数
+                      before_type      after_type  before_null  after_null
+firm_id                       str          string          0.0           0
+published_date                str  datetime64[us]          0.0           0
+source_code                   str          string          0.0           0
+source_file                   str             str          0.0           0
+source_row                  int64           int64          0.0           0
+valid_from                    str  datetime64[us]          0.0           0
+valid_to                      str  datetime64[us]       1000.0        1000
+valid_to_parse_failed         NaN            bool          NaN           0
+valid_to_was_blank            NaN            bool          NaN           0
+{'原始完全重复数': 0, '规范化后完全重复数': 0, '清洗后完全重复数': 0, '完全重复删除数': 0, '业务键': None, '键缺失': '不适用', '键重复': '不适用', '引用诊断': {'source_code缺失': 0, 'firm_id缺失': 0, 'source_code+valid_from+valid_to重复': 0}, '类别诊断': {}}
+
+[4/5] 异常原因计数 {'全空行': 0, '重复表头': 0, '汇总行': 0, '日期无法解析:valid_from': 0, '日期无法解析:valid_to': 0, '日期无法解析:published_date': 0, 'valid_to原始空值': 1000, 'valid_to非空但无法解析': 0}
+
+[5/5] 清洗后前10行与业务行数 1037
+       source_code firm_id valid_from   valid_to published_date          source_file  source_row  valid_to_was_blank  valid_to_parse_failed
+910000000000000000 E000001 2015-03-15 2023-07-01     2015-03-15 entity_crosswalk.csv           2               False                  False
+910000000000000001 E000002 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           3                True                  False
+910000000000000002 E000003 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           4                True                  False
+910000000000000003 E000004 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           5                True                  False
+910000000000000004 E000005 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           6                True                  False
+910000000000000005 E000006 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           7                True                  False
+910000000000000006 E000007 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           8                True                  False
+910000000000000007 E000008 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv           9                True                  False
+910000000000000008 E000009 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv          10                True                  False
+910000000000000009 E000010 2015-03-15        NaT     2015-03-15 entity_crosswalk.csv          11                True                  False
+
+========================================================================================
+key_history: key_enterprise_history.xlsx
+[1/5] 原始前10行与行列/类型/空值
+shape (4669, 15) 
+raw dtypes {'Unnamed: 0': 'str', 'supersedes_record_id': 'str', 'version': 'str', 'published_date': 'str', 'source_id': 'str', 'remark': 'str', 'rating': 'str', 'is_key': 'str', 'list_year': 'str', 'code_reference_date': 'str', 'source_code': 'str', 'list_record_id': 'str', 'export_batch_note': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'Unnamed: 0': 1, 'supersedes_record_id': 4647, 'version': 1, 'published_date': 1, 'source_id': 1, 'remark': 4668, 'rating': 3143, 'is_key': 1, 'list_year': 1, 'code_reference_date': 1, 'source_code': 1, 'list_record_id': 1, 'export_batch_note': 1, 'source_file': 0, 'source_row': 0}
+Unnamed: 0 supersedes_record_id version published_date source_id remark rating is_key list_year code_reference_date        source_code     list_record_id export_batch_note                 source_file  source_row
+         1                            1     2025-03-01     A_KEY             A      是      2024          2024-12-31 910000000000000999 KEY-E001000-2024-1            来源导出附列 key_enterprise_history.xlsx           4
+         2                            1     2024-03-01     A_KEY             A      是      2023          2023-12-31 910000000000000999 KEY-E001000-2023-1            来源导出附列 key_enterprise_history.xlsx           5
+         3                            1     2025-03-01     A_KEY                    否      2024          2024-12-31 910000000000000998 KEY-E000999-2024-1            来源导出附列 key_enterprise_history.xlsx           6
+         4                            1     2024-03-01     A_KEY                    否      2023          2023-12-31 910000000000000998 KEY-E000999-2023-1            来源导出附列 key_enterprise_history.xlsx           7
+         5                            1     2023-03-01     A_KEY                    否      2022          2022-12-31 910000000000000998 KEY-E000999-2022-1            来源导出附列 key_enterprise_history.xlsx           8
+         6                            1     2025-03-01     A_KEY                    否      2024          2024-12-31 910000000000000997 KEY-E000998-2024-1            来源导出附列 key_enterprise_history.xlsx           9
+         7                            1     2024-03-01     A_KEY                    否      2023          2023-12-31 910000000000000997 KEY-E000998-2023-1            来源导出附列 key_enterprise_history.xlsx          10
+         8                            1     2023-03-01     A_KEY                    否      2022          2022-12-31 910000000000000997 KEY-E000998-2022-1            来源导出附列 key_enterprise_history.xlsx          11
+         9                            1     2022-03-01     A_KEY             A      是      2021          2021-12-31 910000000000000996 KEY-E000997-2021-1            来源导出附列 key_enterprise_history.xlsx          12
+        10                            1     2021-03-01     A_KEY             A      是      2020          2020-12-31 910000000000000996 KEY-E000997-2020-1            来源导出附列 key_enterprise_history.xlsx          13
+
+[2/5] 清洗前后逐列类型与空值数
+                     before_type      after_type  before_null  after_null
+Unnamed: 0                   str             NaN            1         NaN
+code_reference_date          str  datetime64[us]            1         0.0
+export_batch_note            str             NaN            1         NaN
+is_key                       str             str            1         0.0
+list_record_id               str          string            1         0.0
+list_year                    str           Int64            1         0.0
+published_date               str  datetime64[us]            1         0.0
+rating                       str             str         3143      3142.0
+remark                       str             str         4668      4667.0
+source_code                  str          string            1         0.0
+source_file                  str             str            0         0.0
+source_id                    str          string            1         0.0
+source_row                 int64           int64            0         0.0
+supersedes_record_id         str          string         4647      4646.0
+version                      str           Int64            1         0.0
+{'原始完全重复数': 0, '规范化后完全重复数': 0, '清洗后完全重复数': 0, '完全重复删除数': 0, '业务键': 'list_record_id', '键缺失': 0, '键重复': 0, '引用诊断': {'supersedes_record_id_缺失目标': 0, 'supersedes_record_id_自引用': 0}, '类别诊断': {'is_key': {'否': 3137, '是': 1530}, 'rating': {nan: 3142, 'A': 1525}}}
+
+[4/5] 异常原因计数 {'全空行': 1, '重复表头': 1, '汇总行': 0, '日期无法解析:published_date': 0, '日期无法解析:code_reference_date': 0, '整数无法解析:list_year': 0, '整数无法解析:version': 0, 'valid_to原始空值': 0, 'valid_to非空但无法解析': 0}
+
+[5/5] 清洗后前10行与业务行数 4667
+supersedes_record_id  version published_date source_id remark rating is_key  list_year code_reference_date        source_code     list_record_id                 source_file  source_row
+                <NA>        1     2025-03-01     A_KEY    NaN      A      是       2024          2024-12-31 910000000000000999 KEY-E001000-2024-1 key_enterprise_history.xlsx           4
+                <NA>        1     2024-03-01     A_KEY    NaN      A      是       2023          2023-12-31 910000000000000999 KEY-E001000-2023-1 key_enterprise_history.xlsx           5
+                <NA>        1     2025-03-01     A_KEY    NaN    NaN      否       2024          2024-12-31 910000000000000998 KEY-E000999-2024-1 key_enterprise_history.xlsx           6
+                <NA>        1     2024-03-01     A_KEY    NaN    NaN      否       2023          2023-12-31 910000000000000998 KEY-E000999-2023-1 key_enterprise_history.xlsx           7
+                <NA>        1     2023-03-01     A_KEY    NaN    NaN      否       2022          2022-12-31 910000000000000998 KEY-E000999-2022-1 key_enterprise_history.xlsx           8
+                <NA>        1     2025-03-01     A_KEY    NaN    NaN      否       2024          2024-12-31 910000000000000997 KEY-E000998-2024-1 key_enterprise_history.xlsx           9
+                <NA>        1     2024-03-01     A_KEY    NaN    NaN      否       2023          2023-12-31 910000000000000997 KEY-E000998-2023-1 key_enterprise_history.xlsx          10
+                <NA>        1     2023-03-01     A_KEY    NaN    NaN      否       2022          2022-12-31 910000000000000997 KEY-E000998-2022-1 key_enterprise_history.xlsx          11
+                <NA>        1     2022-03-01     A_KEY    NaN      A      是       2021          2021-12-31 910000000000000996 KEY-E000997-2021-1 key_enterprise_history.xlsx          12
+                <NA>        1     2021-03-01     A_KEY    NaN      A      是       2020          2020-12-31 910000000000000996 KEY-E000997-2020-1 key_enterprise_history.xlsx          13
+
+========================================================================================
+indicators: financial_indicators.csv
+[1/5] 原始前10行与行列/类型/空值
+shape (5216, 13) 
+raw dtypes {'total_asset_turnover': 'str', 'quick_ratio': 'str', 'current_ratio': 'str', 'roe': 'str', 'asset_liability_ratio': 'str', 'ratio_unit': 'str', 'published_date': 'str', 'source_id': 'str', 'roe_prior_report_id': 'str', 'report_id': 'str', 'export_batch_note': 'str', 'source_file': 'str', 'source_row': 'int64'} 
+raw missing (blank/NA tokens) {'total_asset_turnover': 5216, 'quick_ratio': 54, 'current_ratio': 54, 'roe': 1690, 'asset_liability_ratio': 54, 'ratio_unit': 0, 'published_date': 0, 'source_id': 0, 'roe_prior_report_id': 1123, 'report_id': 0, 'export_batch_note': 0, 'source_file': 0, 'source_row': 0}
+total_asset_turnover    quick_ratio  current_ratio             roe asset_liability_ratio ratio_unit published_date source_id roe_prior_report_id          report_id export_batch_note              source_file  source_row
+                     0,236316406425 2,149383008294 -0,655389967104        0,525776106642    decimal     2025-04-17     A_IND  REP-E001000-2023-1 REP-E001000-2024-1            来源导出附列 financial_indicators.csv           2
+                     0,132260818354 0,811210328936                        1,092319449899    decimal     2024-04-17     A_IND                     REP-E001000-2023-1            来源导出附列 financial_indicators.csv           3
+                     0,129151559174  2,13486624126  0,185209694396         0,58354192881    decimal     2025-04-17     A_IND  REP-E000999-2023-1 REP-E000999-2024-1            来源导出附列 financial_indicators.csv           4
+                     0,215292068354 3,911029304551  1,396943808219        0,833162895735    decimal     2024-04-17     A_IND  REP-E000999-2022-1 REP-E000999-2023-1            来源导出附列 financial_indicators.csv           5
+                      0,28812300085 3,537743050414                          0,4917982184    decimal     2023-04-17     A_IND                     REP-E000999-2022-1            来源导出附列 financial_indicators.csv           6
+                     0,156599844181 1,875220667716 -0,200577966908        0,625921241613    decimal     2025-04-17     A_IND  REP-E000998-2023-1 REP-E000998-2024-1            来源导出附列 financial_indicators.csv           7
+                     0,215074024468  1,07601995687  0,221300784813         0,25776902349    decimal     2024-04-17     A_IND  REP-E000998-2022-1 REP-E000998-2023-1            来源导出附列 financial_indicators.csv           8
+                     0,134721827774 0,847148081756                        0,753765006888    decimal     2023-04-17     A_IND                     REP-E000998-2022-1            来源导出附列 financial_indicators.csv           9
+                     0,161810522882 0,853688211593  2,740218124578        1,108804813197    decimal     2022-04-17     A_IND  REP-E000997-2020-1 REP-E000997-2021-1            来源导出附列 financial_indicators.csv          10
+                     0,142565598749  1,11655520632                        0,747067920534    decimal     2021-04-17     A_IND                     REP-E000997-2020-1            来源导出附列 financial_indicators.csv          11
+
+[2/5] 清洗前后逐列类型与空值数
+                      before_type      after_type  before_null  after_null
+asset_liability_ratio         str         float64           54        54.0
+current_ratio                 str         float64           54        54.0
+export_batch_note             str             NaN            0         NaN
+published_date                str  datetime64[us]            0         0.0
+quick_ratio                   str         float64           54        54.0
+ratio_unit                    str             str            0         0.0
+report_id                     str          string            0         0.0
+roe                           str         float64         1690      1690.0
+roe_prior_report_id           str          string         1123      1123.0
+source_file                   str             str            0         0.0
+source_id                     str          string            0         0.0
+source_row                  int64           int64            0         0.0
+total_asset_turnover          str             NaN         5216         NaN
+{'原始完全重复数': 0, '规范化后完全重复数': 0, '清洗后完全重复数': 0, '完全重复删除数': 0, '业务键': 'report_id', '键缺失': 0, '键重复': 0, '引用诊断': {'roe_prior_report_id_两批财报缺失目标': 4, 'roe_prior_report_id_自引用': 3}, '类别诊断': {}}
+
+[4/5] 异常原因计数 {'全空行': 0, '重复表头': 0, '汇总行': 0, '日期无法解析:published_date': 0, '指标单位未知': 0, '数值无法解析:quick_ratio': 0, '数值无法解析:current_ratio': 0, '数值无法解析:roe': 0, '数值无法解析:asset_liability_ratio': 0, 'total_asset_turnover全空核实': 1, 'valid_to原始空值': 0, 'valid_to非空但无法解析': 0}
+代表记录 roe_prior_report_id缺少目标（最多10行）
+ source_row          report_id roe_prior_report_id
+       1879 REP-E000566-2020-1  REP-E000566-2019-1
+       3728 REP-E000250-2021-1  REP-E000250-2020-1
+       3736 REP-E000248-2024-1  REP-E000248-2023-1
+       4294 REP-E000152-2024-1  REP-E000152-2023-1
+代表记录 roe_prior_report_id自引用（最多10行）
+ source_row          report_id roe_prior_report_id
+        499 REP-E000855-2024-1  REP-E000855-2024-1
+        953 REP-E000736-2019-1  REP-E000736-2019-1
+       3233 REP-E000335-2020-1  REP-E000335-2020-1
+
+[5/5] 清洗后前10行与业务行数 5216
+ quick_ratio  current_ratio       roe  asset_liability_ratio ratio_unit published_date source_id roe_prior_report_id          report_id              source_file  source_row
+    0.236316       2.149383 -0.655390               0.525776    decimal     2025-04-17     A_IND  REP-E001000-2023-1 REP-E001000-2024-1 financial_indicators.csv           2
+    0.132261       0.811210       NaN               1.092319    decimal     2024-04-17     A_IND                <NA> REP-E001000-2023-1 financial_indicators.csv           3
+    0.129152       2.134866  0.185210               0.583542    decimal     2025-04-17     A_IND  REP-E000999-2023-1 REP-E000999-2024-1 financial_indicators.csv           4
+    0.215292       3.911029  1.396944               0.833163    decimal     2024-04-17     A_IND  REP-E000999-2022-1 REP-E000999-2023-1 financial_indicators.csv           5
+    0.288123       3.537743       NaN               0.491798    decimal     2023-04-17     A_IND                <NA> REP-E000999-2022-1 financial_indicators.csv           6
+    0.156600       1.875221 -0.200578               0.625921    decimal     2025-04-17     A_IND  REP-E000998-2023-1 REP-E000998-2024-1 financial_indicators.csv           7
+    0.215074       1.076020  0.221301               0.257769    decimal     2024-04-17     A_IND  REP-E000998-2022-1 REP-E000998-2023-1 financial_indicators.csv           8
+    0.134722       0.847148       NaN               0.753765    decimal     2023-04-17     A_IND                <NA> REP-E000998-2022-1 financial_indicators.csv           9
+    0.161811       0.853688  2.740218               1.108805    decimal     2022-04-17     A_IND  REP-E000997-2020-1 REP-E000997-2021-1 financial_indicators.csv          10
+    0.142566       1.116555       NaN               0.747068    decimal     2021-04-17     A_IND                <NA> REP-E000997-2020-1 financial_indicators.csv          11
