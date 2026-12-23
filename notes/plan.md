@@ -12,11 +12,11 @@
 - [x] 0.5 写 `notes/plan.md`（本文件）与 `notes/lessons.md` 占位
 - [x] 0.6 写 `.gitignore`：排除 `data/`、`.ipynb_checkpoints/`、`.DS_Store`、`__MACOSX/`、`.obsidian/`、日志/临时文件（**七张原表绝不进仓库**）
 - [x] 0.7 `git init` 并首次提交（目录 + 规则文件），推送到独立 GitHub 仓库（提交 ecbdc8e → https://github.com/CaiJx0120/cjxzy111 ）
-- [ ] 0.8 【检查点】让 AI 读取 `CODEBUDDY.md` 并复述，确认其理解"原表只读、outputs 只放最终结果、保留过程记录"三条，理解无误后再开写
+- [x] 0.8 【检查点】让 AI 读取 `CODEBUDDY.md` 并复述，确认其理解"原表只读、outputs 只放最终结果、保留过程记录"三条，理解无误后再开写（2026-12-23 由 Codex 复述 + 本人核对，一处措辞已纠正；证据见 `logs/2026-12-23-0.8-AI复述.md`）
 
 ## 阶段 1 · 逐表清洗（第 2 小题）
 
-- [ ] 1.1 按 `templates/task-brief-template.md` 写 `notes/task-brief.md`（保留目标/上下文/约束/验证/输出五栏）
+- [x] 1.1 按 `templates/task-brief-template.md` 写 `notes/task-brief.md`（保留目标/上下文/约束/验证/输出五栏）——12-15 已写好成品
 - [ ] 1.2 通用四步流程确认（对七表一致执行）：
   1. 读入诊断：文本读入，记录来源文件名 + 原始行号（CSV 第 2 行起、Excel 第 4 行起），输出前 10 行/行列/类型/空值
   2. 整理文本：去首尾空白、NFKC 归一、去 `来源_` 前缀与 BOM/零宽字符、剔重复表头/汇总行/全空行/无名序号列/`export_batch_note`；`NA`、`N/A`、`null`、`--`、全空白 → 缺失
