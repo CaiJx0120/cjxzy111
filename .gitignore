@@ -1,0 +1,17 @@
+# 七张课程原表：仅本地运行，绝不进仓库或提交包
+data/
+
+# 系统与编辑器缓存
+.DS_Store
+__MACOSX/
+.obsidian/
+
+# Jupyter / Python 缓存
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地临时文件
+*.tmp
+*.bak
