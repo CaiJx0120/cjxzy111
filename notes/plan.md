@@ -11,7 +11,7 @@
 - [x] 0.4 按 `templates/CODEBUDDY-template.md` 写 `CODEBUDDY.md`，保留三部分 + 十三项标题及顺序，填入本题目录路径与业务规则
 - [x] 0.5 写 `notes/plan.md`（本文件）与 `notes/lessons.md` 占位
 - [x] 0.6 写 `.gitignore`：排除 `data/`、`.ipynb_checkpoints/`、`.DS_Store`、`__MACOSX/`、`.obsidian/`、日志/临时文件（**七张原表绝不进仓库**）
-- [ ] 0.7 `git init` 并首次提交（目录 + 规则文件），推送到独立 GitHub 仓库
+- [x] 0.7 `git init` 并首次提交（目录 + 规则文件），推送到独立 GitHub 仓库（提交 ecbdc8e → https://github.com/CaiJx0120/cjxzy111 ）
 - [ ] 0.8 【检查点】让 AI 读取 `CODEBUDDY.md` 并复述，确认其理解"原表只读、outputs 只放最终结果、保留过程记录"三条，理解无误后再开写
 
 ## 阶段 1 · 逐表清洗（第 2 小题）
