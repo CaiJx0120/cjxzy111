@@ -16,13 +16,12 @@
 10. 环境复核：Python 3.14.7、pandas 3.1.2、openpyxl 3.1.5、matplotlib 3.11.2。
 11. 阶段 1 已提交并推送：`d8bfec7`（2026-12-23，`完成第2小题七表清洗`），分支 `main`；提交内容不含 `data/` 原表。
 12. 阶段 2（第 3 小题拼接企业年度面板）已完成：可复用函数 `build_panel(cutoff)` 位于 `scripts/build_panel.py`；Notebook 第 3 小题 2.1—2.9 已顺序运行，实际结果见 Notebook 和 `logs/2026-12-24-stage2-panel.txt`。基准截止日 `2026-01-01` 下，财报拼接 6,962 行、跨批超限副本拦截 8 行；最终入选报告/企业年度 5,030 行、1,000 家企业。`firm_id`+`report_year` 唯一，连接前后行数和五项基础财务字段不变。四表未匹配数（登记/属性/重点名录/指标）为 11/58/455/0；同号冲突 80 个来源行涉及 38 个企业年度，另有 4 个并列/断链及 1 个冲突前档，合计暂缓 43 个企业年度。
-13. 阶段 2 尚未提交；本次新增/修改的 Notebook、`scripts/build_panel.py`、`scripts/clean_stage1.py`、`scripts/run_stage2_notebook.py` 和阶段日志待提交。`outputs/` 仍仅有 `.gitkeep`，`data/` 未修改。Git 显示 upstream `origin/main` 为 gone；沙箱内 `git ls-remote` 曾因网络连接失败，提交后需在允许网络的情况下重设/核验上游并推送。
+13. 阶段 2 已在本地提交：`60ead73`（2026-12-24，`完成第3小题企业年度面板拼接`），包含 Notebook、面板构建代码、日志和计划/进度/经验记录；提交不含 `data/` 原表。`outputs/` 仍仅有 `.gitkeep`。远程推送待完成：本地 upstream `origin/main` 显示为 gone，沙箱内 `git ls-remote` 曾因网络连接失败。
 
 ## 下一步
 
-1. 核对并提交阶段 2 的 Notebook、代码、日志和记录，确认提交不含 `data/`。
-2. 核验 GitHub `main` 远程上游并推送阶段 2 提交；目前本地 `origin/main` 跟踪引用显示为 `gone`。
-3. 进入阶段 3，计算四项经营指标并核对资产负债率及两种 ROE。
+1. 核验 GitHub `main` 远程上游并推送阶段 2 提交；目前本地 `origin/main` 跟踪引用显示为 `gone`。
+2. 进入阶段 3，计算四项经营指标并核对资产负债率及两种 ROE。
 
 ## 关键约定备忘
 
