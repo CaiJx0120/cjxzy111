@@ -16,6 +16,7 @@ SPECS = {
 ID_COLS = {"report_id", "roe_prior_report_id", "registry_record_id", "profile_record_id", "list_record_id",
            "supersedes_record_id", "supersedes_report_id", "source_id", "source_code", "firm_id"}
 MISSING = {"", "na", "n/a", "null", "--"}
+CLEAN_EXCLUSIONS = []
 
 def norm_text(x):
     if pd.isna(x): return pd.NA
@@ -179,6 +180,7 @@ def clean_one(key):
         errs["负权益记录"] = int((df["equity"] < 0).sum())
         if over.any(): print("恒等式超限代表记录", df.loc[over, ["report_id", "published_date", "assets", "liabilities", "equity"]].head(10).to_string(index=False))
         if over.any(): examples["会计恒等式超限剔除"] = df.loc[over, ["source_row", "report_id", "published_date", "assets", "liabilities", "equity"]].head(10)
+        if over.any(): CLEAN_EXCLUSIONS.append({"table": key, "rows": df.loc[over, ["source_file", "source_row", "report_id", "published_date"]].copy()})
         df = df.loc[~over].copy()
     # Five deliverables: type/null comparison, duplicate/key diagnostics, exceptions, clean preview/count.
     print("\n[2/5] 清洗前后逐列类型与空值数")
