@@ -1,0 +1,18 @@
+2026-12-25 · 阶段 3.2 资产负债率原表核对
+
+人工核对记录：用户已核对并确认阶段 3.1 Notebook 输出及 `logs/2026-12-25-stage3-kernel-verify.txt`，通过后授权开始 3.2。
+
+环境复核：另用 Notebook metadata 指定的 `D:\Miniconda\envs\aiecon\python.exe`（Python 3.12.16）调用 `build_panel(2026-01-01)` 独立重算；得到面板 5,030 行、可比较 4,969、超限 3、无法重算 61、原表缺失且可重算 0，超限 `report_id` 与下方 Notebook 运行结果一致。
+
+[3.2] 容差：绝对差严格大于 1e-08 标记待剔除；不舍入、不在本步删除
+[3.2] 可比较记录数 4969
+[3.2] 状态计数 {'核对一致': 4966, '超限，待统一剔除': 3, '原表值缺失，无法核对': 0, '重算值无法计算': 61}
+[3.2] 待剔除企业年度数 3
+[3.2] 超限代表记录（最多 10 行）
+firm_id  report_year          report_id  indicator_source_row ratio_unit  asset_liability_ratio_calc  asset_liability_ratio  asset_liability_ratio_abs_diff
+E000260         2024 REP-E000260-2024-1                  3670    decimal                    1.101028             110.102752                      109.001725
+E000290         2019 REP-E000290-2019-1                  3499    decimal                    1.205148             120.514823                      119.309675
+E000597         2023 REP-E000597-2023-1                  1690    decimal                    0.912951              91.295120                       90.382169
+[3.2] 无法重算（资产缺失或非正） 61
+[3.2] 原表值缺失但重算可用 0
+[3.2] 输入行数 5030 输出行数 5030 行数未变 True
