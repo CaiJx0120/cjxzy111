@@ -1,0 +1,17 @@
+2026-12-25 · 阶段 3.1 内核 metadata 与结果复核
+
+检查方式：只读 Notebook metadata 与已保存的 3.1 单元格；再用 `D:\Miniconda\envs\aiecon\python.exe` 调用 `build_panel(2026-01-01)` 并重算四项指标，没有在 Notebook 添加临时代码单元格，也没有写入 outputs/。
+
+Notebook metadata：
+- kernelspec.display_name = `aiecon`
+- kernelspec.name = `python3`
+- language_info.version = `3.12.16`
+
+复核运行环境：`D:\Miniconda\envs\aiecon\python.exe`，Python 3.12.16；pandas 3.1.2、openpyxl 3.1.5、matplotlib 3.11.2、ipykernel 7.4.0。
+
+复核结果：
+- 基准面板行数：5,030；指标计算后：5,030。
+- 有效记录数：利润率 4,713；重算资产负债率 4,969；人均营收 4,806；相邻年度营收同比 3,581。
+- 与 Notebook 3.1 已保存输出一致。
+
+范围说明：Notebook 相对上次提交仅 metadata 改为 `aiecon` / Python 3.12.16；3.1 代码与输出未变。metadata 表示 Notebook 保存的默认内核，不单独证明 VS Code 当前实时内核状态。
