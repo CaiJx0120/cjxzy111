@@ -5,7 +5,7 @@
 
 ## 阶段 0 · 环境与仓库（第 1 小题）
 
-- [x] 0.1 确认并记录 Python 版本（`python -V` / `sys.version`），安装 `pandas`(或 `polars`)、`openpyxl`、`matplotlib`，记录各库版本（Python 3.14.7；pandas 3.1.2、openpyxl 3.1.5、matplotlib 3.11.2；2026-12-23 本机环境复核）
+- [x] 0.1 确认并记录 Python 版本（`python -V` / `sys.version`），安装 `pandas`(或 `polars`)、`openpyxl`、`matplotlib`，记录各库版本（作业环境 Python 3.12.16，`aiecon`；pandas 3.1.2、openpyxl 3.1.5、matplotlib 3.11.2；2026-12-23 本机环境复核，Python 3.14.7 为 Miniconda base）
 - [x] 0.2 在 VS Code / CodeBuddy 安装 Jupyter 插件，确认能打开 Notebook 并从本目录启动（按用户交接确认已完成）
 - [x] 0.3 搭建目录结构：`data/`（只读原表）、`notes/`、`outputs/`、`logs/`、`scripts/`（如需要）
 - [x] 0.4 按 `templates/CODEBUDDY-template.md` 写 `CODEBUDDY.md`，保留三部分 + 十三项标题及顺序，填入本题目录路径与业务规则
