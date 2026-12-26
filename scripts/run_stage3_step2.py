@@ -173,8 +173,84 @@ else:
     print("[3.3] 超限代表记录：0 条")
 print("[3.3] 输入行数", len(metric_panel_step32), "输出行数", len(metric_panel_step33), "行数未变", len(metric_panel_step33) == len(metric_panel_step32))'''
 
+cells[41].source = '''metric_panel_step34 = metric_panel_step33.copy()
+selected_by_firm_year = annual_panel.set_index(["firm_id", "report_year"])
+assert selected_by_firm_year.index.is_unique, "入选面板的 firm_id + report_year 必须唯一"
+selected_prior_ids = []
+selected_prior_years = []
+selected_prior_equities = []
+selected_prior_pubdates = []
+roe2_values = []
+roe2_statuses = []
+
+for _, row in metric_panel_step34.iterrows():
+    prior_key = (row["firm_id"], int(row["report_year"]) - 1)
+    prior = selected_by_firm_year.loc[prior_key] if prior_key in selected_by_firm_year.index else None
+    if prior is None:
+        selected_prior_ids.append(pd.NA)
+        selected_prior_years.append(pd.NA)
+        selected_prior_equities.append(float("nan"))
+        selected_prior_pubdates.append(pd.NaT)
+        roe2_values.append(float("nan"))
+        roe2_statuses.append("无相邻上年入选报告")
+        continue
+    selected_prior_ids.append(prior["report_id"])
+    selected_prior_years.append(prior_key[1])
+    selected_prior_equities.append(prior["equity"])
+    selected_prior_pubdates.append(prior["published_date"])
+    if pd.isna(row["published_date"]) or pd.isna(prior["published_date"]) or row["published_date"] >= CUTOFF or prior["published_date"] >= CUTOFF:
+        roe2_values.append(float("nan"))
+        roe2_statuses.append("报告公布时点不符合截止日")
+    elif any(pd.isna(value) for value in [row["net_profit"], row["equity"], prior["equity"]]):
+        roe2_values.append(float("nan"))
+        roe2_statuses.append("本年或相邻上年 ROE 财务字段缺失")
+    else:
+        average_equity = (float(row["equity"]) + float(prior["equity"])) / 2
+        if average_equity <= 0:
+            roe2_values.append(float("nan"))
+            roe2_statuses.append("平均权益非正，无法重算")
+        else:
+            roe2_values.append(float(row["net_profit"]) / average_equity)
+            roe2_statuses.append("可重算")
+
+metric_panel_step34["roe_prior_selected_report_id"] = selected_prior_ids
+metric_panel_step34["roe_prior_selected_report_year"] = selected_prior_years
+metric_panel_step34["roe_prior_selected_equity"] = selected_prior_equities
+metric_panel_step34["roe_prior_selected_published_date"] = selected_prior_pubdates
+metric_panel_step34["roe_recalc_by_adjacent_selected_report"] = roe2_values
+metric_panel_step34["roe_adjacent_recalc_status"] = roe2_statuses
+prior_id_present = metric_panel_step34["roe_prior_report_id_used"].notna() & metric_panel_step34["roe_prior_selected_report_id"].notna()
+metric_panel_step34["roe_prior_report_version_same"] = pd.Series(pd.NA, index=metric_panel_step34.index, dtype="boolean")
+metric_panel_step34.loc[prior_id_present, "roe_prior_report_version_same"] = metric_panel_step34.loc[prior_id_present, "roe_prior_report_id_used"].astype("string").eq(metric_panel_step34.loc[prior_id_present, "roe_prior_selected_report_id"].astype("string")).to_numpy()
+both_roe_calculated = metric_panel_step34["roe_recalc_by_prior_report"].notna() & metric_panel_step34["roe_recalc_by_adjacent_selected_report"].notna()
+metric_panel_step34["roe_recalc_adjacent_minus_reference"] = (metric_panel_step34["roe_recalc_by_adjacent_selected_report"] - metric_panel_step34["roe_recalc_by_prior_report"]).where(both_roe_calculated)
+status_order_step34 = ["可重算", "无相邻上年入选报告", "本年或相邻上年 ROE 财务字段缺失", "平均权益非正，无法重算", "报告公布时点不符合截止日"]
+status_counts_step34 = metric_panel_step34["roe_adjacent_recalc_status"].value_counts().reindex(status_order_step34, fill_value=0).astype(int).to_dict()
+same_version_count = int((prior_id_present & metric_panel_step34["roe_prior_report_version_same"].fillna(False)).sum())
+different_version_count = int((prior_id_present & ~metric_panel_step34["roe_prior_report_version_same"].fillna(False)).sum())
+difference_available_count = int(both_roe_calculated.sum())
+difference_nonzero_count = int(metric_panel_step34.loc[both_roe_calculated, "roe_recalc_adjacent_minus_reference"].ne(0).sum())
+assert len(metric_panel_step34) == len(metric_panel_step33) == len(annual_panel), "3.4 不得改变企业年度行数"
+assert not metric_panel_step34["exclude_roe_prior_report"].ne(metric_panel_step33["exclude_roe_prior_report"]).any(), "3.4 不得改写 3.3 原表差异剔除标记"
+used_dates = metric_panel_step34["roe_prior_selected_published_date"].dropna()
+assert (used_dates < CUTOFF).all(), "3.4 上年入选报告必须在截止日前已公布"
+print("[3.4] 上年来源：同企业相邻上一年度的截止日入选报告；报告公布日必须早于", CUTOFF.date())
+print("[3.4] 重算与可用状态计数", status_counts_step34)
+print("[3.4] 两次上年报告编号相同", same_version_count, "不同", different_version_count, "至少一个编号缺失", len(metric_panel_step34) - same_version_count - different_version_count)
+print("[3.4] 两个重算值均可计算", difference_available_count, "其中差额非零", difference_nonzero_count)
+print("[3.4] ROE 二减 ROE 一差额摘要", metric_panel_step34.loc[both_roe_calculated, "roe_recalc_adjacent_minus_reference"].describe().to_dict())
+print("[3.4] 差额解释：来自上年报告版本变化；本步不据此剔除企业年度")
+if difference_nonzero_count:
+    print("[3.4] 版本差异代表记录（最多 10 行）")
+    sample_mask = both_roe_calculated & metric_panel_step34["roe_recalc_adjacent_minus_reference"].ne(0)
+    sample = metric_panel_step34.loc[sample_mask, ["firm_id", "report_year", "report_id", "roe_prior_report_id_used", "roe_prior_selected_report_id", "roe_prior_equity_used", "roe_prior_selected_equity", "roe_recalc_by_prior_report", "roe_recalc_by_adjacent_selected_report", "roe_recalc_adjacent_minus_reference"]].head(10)
+    print(sample.to_string(index=False))
+else:
+    print("[3.4] 版本差异代表记录：0 条")
+print("[3.4] 输入行数", len(metric_panel_step33), "输出行数", len(metric_panel_step34), "行数未变", len(metric_panel_step34) == len(metric_panel_step33))'''
+
 namespace = {"__name__": "__main__"}
-run_indices = [3, 5, 7, 9, 11, 13, 15, 17, 20, 22, 24, 26, 28, 30, 32, 35, 37, 39]
+run_indices = [3, 5, 7, 9, 11, 13, 15, 17, 20, 22, 24, 26, 28, 30, 32, 35, 37, 39, 41]
 for index in run_indices:
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
@@ -184,6 +260,7 @@ for index in run_indices:
 
 log_path = Path("logs/2026-12-25-stage3-3.2.txt")
 log_path.write_text("2026-12-25 · 阶段 3.2 资产负债率原表核对\n\n人工核对记录：用户已核对并确认阶段 3.1 Notebook 输出及 `logs/2026-12-25-stage3-kernel-verify.txt`，通过后授权开始 3.2。\n\n环境复核：另用 Notebook metadata 指定的 `D:\\Miniconda\\envs\\aiecon\\python.exe`（Python 3.12.16）调用 `build_panel(2026-01-01)` 独立重算；得到面板 5,030 行、可比较 4,969、超限 3、无法重算 61、原表缺失且可重算 0，超限 `report_id` 与下方 Notebook 运行结果一致。\n\n" + cells[37].outputs[0].text, encoding="utf-8")
-Path("logs/2026-12-25-stage3-3.3.txt").write_text("2026-12-25 · 阶段 3.3 按原表引用的上年报告重算 ROE\n\n" + cells[39].outputs[0].text, encoding="utf-8")
+Path("logs/2026-12-25-stage3-3.3.txt").write_text("2026-12-25 · 阶段 3.3 按原表引用的上年报告重算 ROE\n\naiecon / Python 3.12.16 独立重算与 Notebook 结果一致；详细复核证据见 `logs/2026-12-25-stage3-3.3-kernel-verify.txt`。\n\n" + cells[39].outputs[0].text, encoding="utf-8")
+Path("logs/2026-12-26-stage3-3.4.txt").write_text("2026-12-26 · 阶段 3.4 按截止日相邻上年入选报告重算 ROE\n\n" + cells[41].outputs[0].text, encoding="utf-8")
 nbformat.write(notebook, path)
 print("Stage 3.2 Notebook output and audit log saved.")
