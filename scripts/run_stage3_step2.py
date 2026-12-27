@@ -1,4 +1,4 @@
-"""Run and save the stage 3.1–3.3 Notebook cells with stage 1/2 dependencies."""
+"""Run and save the stage 3.1–3.7 Notebook cells with stage 1/2 dependencies."""
 from pathlib import Path
 import contextlib
 import io
@@ -343,6 +343,109 @@ for index in run_indices:
     cells[index].execution_count = index
     cells[index].outputs = [nbformat.v4.new_output("stream", name="stdout", text=output.getvalue())]
 
+stage37_tag = "stage3-step3.7-final-table"
+stage37_cell = next((cell for cell in cells if stage37_tag in cell.metadata.get("tags", [])), None)
+if stage37_cell is None:
+    stage37_cell = nbformat.v4.new_code_cell()
+    stage37_cell.metadata["tags"] = [stage37_tag]
+    insert_at = next(i for i, cell in enumerate(cells) if cell.cell_type == "markdown" and cell.source.startswith("> 请结合所选报告案例"))
+    cells.insert(insert_at, stage37_cell)
+
+stage37_cell.source = '''FINAL_EXPORT_COLUMNS_STEP37 = {
+    "firm_id": "统一企业编号",
+    "firm_name": "企业名称",
+    "report_year": "报告年度",
+    "report_id": "财报编号",
+    "published_date": "财报公布日",
+    "source_file": "财报来源文件",
+    "source_row": "财报原表行号",
+    "version": "财报版本号",
+    "supersedes_report_id": "替代的前版报告编号",
+    "registry_record_id": "登记记录编号",
+    "established_date": "成立日期",
+    "exit_date": "退出日期",
+    "industry": "行业",
+    "district": "区县",
+    "enterprise_type": "企业类型",
+    "is_key": "重点企业标识",
+    "rating": "名录评级",
+    "registry_match_status": "登记匹配状态",
+    "profile_match_status": "属性匹配状态",
+    "key_match_status": "重点名录匹配状态",
+    "indicator_match_status": "指标匹配状态",
+    "revenue": "营业收入（万元）",
+    "net_profit": "净利润（万元）",
+    "assets": "资产（万元）",
+    "liabilities": "负债（万元）",
+    "equity": "权益（万元）",
+    "employees": "员工人数（人）",
+    "quick_ratio": "原表速动比率（小数）",
+    "current_ratio": "原表流动比率（小数）",
+    "roe": "原表 ROE（小数）",
+    "asset_liability_ratio": "原表资产负债率（小数）",
+    "roe_prior_report_id": "原表引用上年报告编号",
+    "profit_margin": "利润率（小数）",
+    "asset_liability_ratio_calc": "资产负债率重算值（小数）",
+    "revenue_per_employee": "人均营收（万元/人）",
+    "revenue_yoy": "营业收入同比（小数）",
+    "asset_liability_ratio_check_status": "资产负债率原表核对状态",
+    "roe_check_status": "ROE 原表核对状态",
+    "roe_prior_report_id_used": "ROE 重算一所用上年报告编号",
+    "roe_prior_published_date_used": "ROE 重算一上年报告公布日",
+    "roe_prior_equity_used": "ROE 重算一上年权益（万元）",
+    "roe_recalc_by_prior_report": "ROE 重算值一（小数）",
+    "roe_prior_selected_report_id": "ROE 重算二所用上年报告编号",
+    "roe_prior_selected_published_date": "ROE 重算二上年报告公布日",
+    "roe_prior_selected_equity": "ROE 重算二上年权益（万元）",
+    "roe_recalc_by_adjacent_selected_report": "ROE 重算值二（小数）",
+    "roe_recalc_adjacent_minus_reference": "ROE 重算值二减重算值一（小数）",
+    "roe_adjacent_recalc_status": "ROE 重算值二计算状态",
+}
+assert len(qualified_enterprise_years) == 5024
+assert qualified_enterprise_years["firm_id"].nunique() == 1000
+assert not qualified_enterprise_years.duplicated(["firm_id", "report_year"]).any()
+assert not qualified_enterprise_years["exclude_asset_liability_ratio"].fillna(False).any()
+assert not qualified_enterprise_years["exclude_roe_prior_report"].fillna(False).any()
+missing_source_columns = set(FINAL_EXPORT_COLUMNS_STEP37) - set(qualified_enterprise_years.columns)
+assert not missing_source_columns, f"最终表缺少字段：{missing_source_columns}"
+final_enterprise_year_panel = qualified_enterprise_years[list(FINAL_EXPORT_COLUMNS_STEP37)].rename(columns=FINAL_EXPORT_COLUMNS_STEP37).copy()
+missing_before_export = final_enterprise_year_panel.isna().sum()
+unknown_before_export = int(final_enterprise_year_panel["重点企业标识"].eq("未知").sum())
+assert unknown_before_export > 0, "重点企业标识中的“未知”必须保留"
+final_path_step37 = Path("outputs/qualified_enterprise_year_panel.csv")
+final_enterprise_year_panel.to_csv(final_path_step37, index=False, encoding="utf-8-sig")
+roundtrip_final_step37 = pd.read_csv(final_path_step37, encoding="utf-8-sig")
+assert len(roundtrip_final_step37) == len(final_enterprise_year_panel)
+assert roundtrip_final_step37.columns.tolist() == final_enterprise_year_panel.columns.tolist()
+assert roundtrip_final_step37.isna().sum().equals(missing_before_export), "CSV 往返不得填补或增加缺失值"
+unknown_after_export = int(roundtrip_final_step37["重点企业标识"].eq("未知").sum())
+assert unknown_after_export == unknown_before_export, "CSV 往返不得改写“未知”"
+assert final_path_step37.read_bytes().startswith(b"\\xef\\xbb\\xbf"), "CSV 必须为带 BOM 的 UTF-8"
+metric_valid_counts_step37 = {
+    "利润率": int(final_enterprise_year_panel["利润率（小数）"].notna().sum()),
+    "资产负债率重算值": int(final_enterprise_year_panel["资产负债率重算值（小数）"].notna().sum()),
+    "人均营收": int(final_enterprise_year_panel["人均营收（万元/人）"].notna().sum()),
+    "营业收入同比": int(final_enterprise_year_panel["营业收入同比（小数）"].notna().sum()),
+}
+missing_counts_final_step37 = final_enterprise_year_panel.isna().sum()
+missing_counts_final_step37 = missing_counts_final_step37.loc[missing_counts_final_step37.gt(0)].astype(int).to_dict()
+print("[3.7] 最终企业年度表", final_path_step37)
+print("[3.7] 行数", len(final_enterprise_year_panel), "企业数", final_enterprise_year_panel["统一企业编号"].nunique(), "键唯一", not final_enterprise_year_panel.duplicated(["统一企业编号", "报告年度"]).any())
+print("[3.7] 两类超限标记计数", int(qualified_enterprise_years["exclude_asset_liability_ratio"].sum()), int(qualified_enterprise_years["exclude_roe_prior_report"].sum()))
+print("[3.7] 四项指标有效数", metric_valid_counts_step37)
+print("[3.7] CSV 往返缺失值未变；“未知”计数", unknown_after_export, "；BOM UTF-8", final_path_step37.read_bytes().startswith(b"\\xef\\xbb\\xbf"))
+print("[3.7] 保留缺失按列计数", missing_counts_final_step37)
+print("[3.7] 列名与单位", final_enterprise_year_panel.columns.tolist())
+print("[3.7] 最终表前 10 行")
+print(final_enterprise_year_panel.head(10).to_string(index=False))'''
+
+stage37_index = cells.index(stage37_cell)
+stage37_output = io.StringIO()
+with contextlib.redirect_stdout(stage37_output):
+    exec(compile(stage37_cell.source, "notebook-cell-3.7", "exec"), namespace)
+stage37_cell.execution_count = stage37_index
+stage37_cell.outputs = [nbformat.v4.new_output("stream", name="stdout", text=stage37_output.getvalue())]
+
 log_path = Path("logs/2026-12-25-stage3-3.2.txt")
 log_path.write_text("2026-12-25 · 阶段 3.2 资产负债率原表核对\n\n人工核对记录：用户已核对并确认阶段 3.1 Notebook 输出及 `logs/2026-12-25-stage3-kernel-verify.txt`，通过后授权开始 3.2。\n\n环境复核：另用 Notebook metadata 指定的 `D:\\Miniconda\\envs\\aiecon\\python.exe`（Python 3.12.16）调用 `build_panel(2026-01-01)` 独立重算；得到面板 5,030 行、可比较 4,969、超限 3、无法重算 61、原表缺失且可重算 0，超限 `report_id` 与下方 Notebook 运行结果一致。\n\n" + cells[37].outputs[0].text, encoding="utf-8")
 Path("logs/2026-12-25-stage3-3.3.txt").write_text("2026-12-25 · 阶段 3.3 按原表引用的上年报告重算 ROE\n\naiecon / Python 3.12.16 独立重算与 Notebook 结果一致；详细复核证据见 `logs/2026-12-25-stage3-3.3-kernel-verify.txt`。\n\n" + cells[39].outputs[0].text, encoding="utf-8")
@@ -351,5 +454,6 @@ stage35_body, stage36_body = stage35_and_36.split("[3.6] 案例筛选：", 1)
 Path("logs/2026-12-26-stage3-3.4.txt").write_text("2026-12-26 · 阶段 3.4 按截止日相邻上年入选报告重算 ROE\n\naiecon / Python 3.12.16 独立执行与 Notebook 结果一致；复核证据见 `logs/2026-12-26-stage3-3.4-kernel-verify.txt`。\n\n" + stage34_text.rstrip() + "\n", encoding="utf-8")
 Path("logs/2026-12-26-stage3-3.5.txt").write_text("2026-12-26 · 阶段 3.5 统一剔除超限企业年度\n\n[3.5] 统一规则：" + stage35_body, encoding="utf-8")
 Path("logs/2026-12-27-stage3-3.6.txt").write_text("2026-12-27 · 阶段 3.6 ROE 版本差异案例\n\naiecon / Python 3.12.16 独立复核见 `logs/2026-12-27-stage3-3.6-kernel-verify.txt`。\n\n[3.6] 案例筛选：" + stage36_body, encoding="utf-8")
+Path("logs/2026-12-27-stage3-3.7.txt").write_text("2026-12-27 · 阶段 3.7 合格企业年度表保存\n\naiecon / Python 3.12.16 独立复核见 `logs/2026-12-27-stage3-3.7-kernel-verify.txt`。\n\n" + stage37_output.getvalue(), encoding="utf-8")
 nbformat.write(notebook, path)
-print("Stage 3.2 Notebook output and audit log saved.")
+print("Stage 3.1–3.7 Notebook outputs and audit logs saved.")

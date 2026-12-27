@@ -1,0 +1,8 @@
+2026-12-27 · 阶段 3.7 aiecon / Python 3.12.16 独立复核
+
+在 `aiecon` 内核环境中读取 Notebook 3.7 单元格并重建基准 cutoff 面板，执行导出代码；再独立读取 UTF-8 BOM CSV 检查：
+
+- 5,024 行、1,000 家企业，`firm_id + report_year` 唯一。
+- 两类超限标记均为 0；四项指标有效数为 4,707、4,963、4,800、3,577。
+- “未知”值 455 个；空值单元格 30,991 个，Notebook 导出单元格断言 CSV 往返后逐列空值数未变。
+- 文件以 UTF-8 BOM 开头；文件：`outputs/qualified_enterprise_year_panel.csv`。
