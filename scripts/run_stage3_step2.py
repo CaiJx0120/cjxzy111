@@ -285,7 +285,54 @@ if not excluded_enterprise_years.empty:
     print(excluded_enterprise_years[["firm_id", "report_year", "report_id", "asset_liability_ratio_abs_diff", "roe_abs_diff_vs_original", "exclusion_reason_step35"]].head(10).to_string(index=False))
 else:
     print("[3.5] 剔除记录核对清单：0 条")
-print("[3.5] outputs/ 未写入任何中间表或剔除明细；合格表留在内存变量 qualified_enterprise_years")'''
+print("[3.5] outputs/ 未写入任何中间表或剔除明细；合格表留在内存变量 qualified_enterprise_years")
+
+# [3.6] 选择上年报告版本不同且两种 ROE 都可计算的合格企业年度。
+case_candidates = qualified_enterprise_years.loc[
+    qualified_enterprise_years["roe_prior_report_version_same"].eq(False)
+    & qualified_enterprise_years["roe_recalc_by_prior_report"].notna()
+    & qualified_enterprise_years["roe_recalc_by_adjacent_selected_report"].notna()
+].sort_values(["firm_id", "report_year", "report_id"])
+assert not case_candidates.empty, "没有符合版本不同且两种 ROE 都可计算的合格案例"
+requested_case_id = "REP-E000953-2024-1"
+requested_case = case_candidates.loc[case_candidates["report_id"].eq(requested_case_id)]
+case_row = requested_case.iloc[0] if not requested_case.empty else case_candidates.iloc[0]
+assert not bool(case_row["exclude_asset_liability_ratio"]) and not bool(case_row["exclude_roe_prior_report"])
+assert case_row["roe_prior_report_id_used"] != case_row["roe_prior_selected_report_id"]
+assert pd.notna(case_row["roe_recalc_by_prior_report"]) and pd.notna(case_row["roe_recalc_by_adjacent_selected_report"])
+case_roe1_formula = float(case_row["net_profit"]) / ((float(case_row["equity"]) + float(case_row["roe_prior_equity_used"])) / 2)
+case_roe2_formula = float(case_row["net_profit"]) / ((float(case_row["equity"]) + float(case_row["roe_prior_selected_equity"])) / 2)
+assert abs(case_roe1_formula - float(case_row["roe_recalc_by_prior_report"])) < 1e-12
+assert abs(case_roe2_formula - float(case_row["roe_recalc_by_adjacent_selected_report"])) < 1e-12
+roe_version_case_table = pd.DataFrame([{
+    "案例企业编号": case_row["firm_id"],
+    "报告年度": int(case_row["report_year"]),
+    "本年报告编号": case_row["report_id"],
+    "本年报告公布日": case_row["published_date"],
+    "本年营收（万元）": case_row["revenue"],
+    "本年净利润（万元）": case_row["net_profit"],
+    "本年资产（万元）": case_row["assets"],
+    "本年负债（万元）": case_row["liabilities"],
+    "本年权益（万元）": case_row["equity"],
+    "本年员工数": case_row["employees"],
+    "重算值一上年报告编号": case_row["roe_prior_report_id_used"],
+    "重算值一上年报告公布日": case_row["roe_prior_published_date_used"],
+    "重算值一上年权益（万元）": case_row["roe_prior_equity_used"],
+    "重算值一（ROE）": case_row["roe_recalc_by_prior_report"],
+    "重算值二上年报告编号": case_row["roe_prior_selected_report_id"],
+    "重算值二上年报告公布日": case_row["roe_prior_selected_published_date"],
+    "重算值二上年权益（万元）": case_row["roe_prior_selected_equity"],
+    "重算值二（ROE）": case_row["roe_recalc_by_adjacent_selected_report"],
+    "重算值二减重算值一": case_row["roe_recalc_adjacent_minus_reference"],
+}])
+case_output_path = Path("outputs/case_roe_version_comparison.csv")
+roe_version_case_table.to_csv(case_output_path, index=False, encoding="utf-8-sig")
+print("[3.6] 案例筛选：合格样本中上年报告编号不同且两种 ROE 均可计算", len(case_candidates), "条")
+print("[3.6] 选中报告", case_row["report_id"], "；指定示例符合条件", not requested_case.empty)
+print("[3.6] 两次 ROE 公式独立回算核对通过；案例未命中 3.2/3.3 剔除标记")
+print("[3.6] 案例并列表")
+print(roe_version_case_table.to_string(index=False))
+print("[3.6] 案例表已保存到", case_output_path)'''
 
 namespace = {"__name__": "__main__"}
 run_indices = [3, 5, 7, 9, 11, 13, 15, 17, 20, 22, 24, 26, 28, 30, 32, 35, 37, 39, 41]
@@ -299,8 +346,10 @@ for index in run_indices:
 log_path = Path("logs/2026-12-25-stage3-3.2.txt")
 log_path.write_text("2026-12-25 · 阶段 3.2 资产负债率原表核对\n\n人工核对记录：用户已核对并确认阶段 3.1 Notebook 输出及 `logs/2026-12-25-stage3-kernel-verify.txt`，通过后授权开始 3.2。\n\n环境复核：另用 Notebook metadata 指定的 `D:\\Miniconda\\envs\\aiecon\\python.exe`（Python 3.12.16）调用 `build_panel(2026-01-01)` 独立重算；得到面板 5,030 行、可比较 4,969、超限 3、无法重算 61、原表缺失且可重算 0，超限 `report_id` 与下方 Notebook 运行结果一致。\n\n" + cells[37].outputs[0].text, encoding="utf-8")
 Path("logs/2026-12-25-stage3-3.3.txt").write_text("2026-12-25 · 阶段 3.3 按原表引用的上年报告重算 ROE\n\naiecon / Python 3.12.16 独立重算与 Notebook 结果一致；详细复核证据见 `logs/2026-12-25-stage3-3.3-kernel-verify.txt`。\n\n" + cells[39].outputs[0].text, encoding="utf-8")
-stage34_text, stage35_body = cells[41].outputs[0].text.split("[3.5] 统一规则：", 1)
+stage34_text, stage35_and_36 = cells[41].outputs[0].text.split("[3.5] 统一规则：", 1)
+stage35_body, stage36_body = stage35_and_36.split("[3.6] 案例筛选：", 1)
 Path("logs/2026-12-26-stage3-3.4.txt").write_text("2026-12-26 · 阶段 3.4 按截止日相邻上年入选报告重算 ROE\n\naiecon / Python 3.12.16 独立执行与 Notebook 结果一致；复核证据见 `logs/2026-12-26-stage3-3.4-kernel-verify.txt`。\n\n" + stage34_text.rstrip() + "\n", encoding="utf-8")
 Path("logs/2026-12-26-stage3-3.5.txt").write_text("2026-12-26 · 阶段 3.5 统一剔除超限企业年度\n\n[3.5] 统一规则：" + stage35_body, encoding="utf-8")
+Path("logs/2026-12-27-stage3-3.6.txt").write_text("2026-12-27 · 阶段 3.6 ROE 版本差异案例\n\naiecon / Python 3.12.16 独立复核见 `logs/2026-12-27-stage3-3.6-kernel-verify.txt`。\n\n[3.6] 案例筛选：" + stage36_body, encoding="utf-8")
 nbformat.write(notebook, path)
 print("Stage 3.2 Notebook output and audit log saved.")
